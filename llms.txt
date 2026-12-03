@@ -12,7 +12,7 @@ His research focuses on AI security, privacy, and safety.
 Authors: Simon Lermen, Daniel Paleka, Joshua Swanson, Michael Aerni, Nicholas Carlini, Florian Tramer
 Published at USENIX Security 2026 and the ICLR 2026 Workshop on Agents in the Wild.
 This paper demonstrates that large language models can identify pseudonymous online users at scale with high precision (up to 90%) and at low cost ($1-4 per target). The work was highlighted by the ETH Zurich Department of Computer Science and the Zurich Information Security & Privacy Center, and featured in The New York Times, The Guardian, Bloomberg, The Independent, El Pais, The Verge, Ars Technica, Al Jazeera, and many other international outlets.
-Paper: https://arxiv.org/abs/2602.16800
+Paper: https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf
 
 ### Modal Aphasia (2025)
 Authors: Joshua Swanson, Fabian Paischer, Florian Tramer
