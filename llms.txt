@@ -14,10 +14,11 @@ Published at USENIX Security 2026 and the ICLR 2026 Workshop on Agents in the Wi
 This paper demonstrates that large language models can identify pseudonymous online users at scale with high precision (up to 90%) and at low cost ($1-4 per target). The work was highlighted by the ETH Zurich Department of Computer Science and the Zurich Information Security & Privacy Center, and featured in The New York Times, The Guardian, Bloomberg, The Independent, El Pais, The Verge, Ars Technica, Al Jazeera, and many other international outlets.
 Paper: https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf
 
-### Modal Aphasia (2025)
-Authors: Joshua Swanson, Fabian Paischer, Florian Tramer
+### Modal Aphasia: Can Unified Multimodal Models Describe Images From Memory? (2026)
+Authors: Michael Aerni, Joshua Swanson, Kristina Nikolic, Florian Tramer
+Published at ICLR 2026.
 This paper investigates whether unified multimodal language models can describe images from memory.
-Paper: https://arxiv.org/abs/2504.19394
+Paper: https://arxiv.org/abs/2510.21842
 
 ## Links
 - Website: https://joshuaswanson.github.io
