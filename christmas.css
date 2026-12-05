@@ -81,9 +81,21 @@ html[data-season="christmas"] .masthead-inner {
   right: -16px;
   box-sizing: border-box;
   height: var(--drift);
-  border-style: solid;
-  border-width: 0 var(--drift);
-  border-image: url("assets/xmas-drift.webp") 0 80 fill / 0 var(--drift) round;
+  padding: 0 var(--drift);
+  background-image:
+    url("assets/xmas-drift-left.webp"), url("assets/xmas-drift-right.webp"),
+    url("assets/xmas-drift-mid.webp");
+  background-position:
+    left top,
+    right top,
+    left top;
+  background-size:
+    var(--drift) 100%,
+    var(--drift) 100%,
+    calc(var(--drift) * 3) 100%;
+  background-repeat: no-repeat, no-repeat, round no-repeat;
+  background-origin: padding-box, padding-box, content-box;
+  background-clip: padding-box, padding-box, content-box;
   filter: var(--snow-shadow);
 }
 
@@ -167,9 +179,9 @@ html[data-season="christmas"] .masthead-inner {
 .xmas-hat::before {
   content: "";
   position: absolute;
-  left: -1.46%;
-  top: -29.24%;
-  width: 110.31%;
+  left: 3.99%;
+  top: -22.82%;
+  width: 98.29%;
   aspect-ratio: 900 / 760;
   background: url("assets/santa-hat.webp") center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
@@ -193,19 +205,31 @@ html[data-season="christmas"] .section {
   border-top-color: transparent;
 }
 
-/* The rendered cane is 72 long and 20 tall: a 6 cap either side of a stretch
-   that tiles, with 8 of headroom for the snow lying on the 12 bar. */
+/* The cane is a 40.5 end piece either side of a 101.25 middle that tiles, with
+   11 of headroom for the snow lying on the 16 bar. */
 html[data-season="christmas"] .section::before {
   content: "";
   position: absolute;
-  top: -14px;
+  top: -19px;
   left: 0;
   right: 0;
   box-sizing: border-box;
-  height: 20px;
-  border-style: solid;
-  border-width: 0 6px;
-  border-image: url("assets/xmas-cane.webp") 0 30 fill / 0 6px round;
+  height: 27px;
+  padding: 0 40.5px;
+  background-image:
+    url("assets/xmas-cane-left.webp"), url("assets/xmas-cane-right.webp"),
+    url("assets/xmas-cane-mid.webp");
+  background-position:
+    left top,
+    right top,
+    left top;
+  background-size:
+    40.5px 100%,
+    40.5px 100%,
+    101.25px 100%;
+  background-repeat: no-repeat, no-repeat, round no-repeat;
+  background-origin: padding-box, padding-box, content-box;
+  background-clip: padding-box, padding-box, content-box;
   filter: var(--cane-shadow);
 }
 
@@ -215,9 +239,21 @@ html[data-season="christmas"] .game-card::before {
   position: absolute;
   box-sizing: border-box;
   height: var(--drift);
-  border-style: solid;
-  border-width: 0 var(--drift);
-  border-image: url("assets/xmas-drift.webp") 0 80 fill / 0 var(--drift) round;
+  padding: 0 var(--drift);
+  background-image:
+    url("assets/xmas-drift-left.webp"), url("assets/xmas-drift-right.webp"),
+    url("assets/xmas-drift-mid.webp");
+  background-position:
+    left top,
+    right top,
+    left top;
+  background-size:
+    var(--drift) 100%,
+    var(--drift) 100%,
+    calc(var(--drift) * 3) 100%;
+  background-repeat: no-repeat, no-repeat, round no-repeat;
+  background-origin: padding-box, padding-box, content-box;
+  background-clip: padding-box, padding-box, content-box;
   filter: var(--snow-shadow);
   pointer-events: none;
 }
