@@ -118,7 +118,24 @@
       })();
     </script>
 
+    <!-- The Christmas season runs from 1 December to Epiphany. ?season=christmas
+         and ?season=none override the calendar. -->
+    <script>
+      (function () {
+        var asked = new URLSearchParams(location.search).get("season");
+        var now = new Date();
+        var inSeason =
+          now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+        if (asked ? asked !== "christmas" : !inSeason) return;
+        document.documentElement.dataset.season = "christmas";
+        document
+          .querySelector('link[rel="icon"]')
+          .setAttribute("href", "favicon-christmas.svg");
+      })();
+    </script>
+
     <link href="style.css" rel="stylesheet" />
+    <link href="christmas.css" rel="stylesheet" />
   </head>
 
   <body>
@@ -2474,5 +2491,6 @@
 
     <footer class="site-footer"></footer>
     <script src="script.js"></script>
+    <script src="christmas.js" defer></script>
   </body>
 </html>

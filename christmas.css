@@ -1,0 +1,338 @@
+html[data-season="christmas"] {
+  --accent: #b0202c;
+  --accent-hover: #7f1620;
+  --bg-page: #dfeaf5;
+  --bg-subtle: #d0dfee;
+  --text-secondary: #454a53;
+  --text-muted: #5c6470;
+  --border: #bfd0e1;
+  --border-strong: #93a9c0;
+  --portrait-bg: #1f5c40;
+
+  --drift: 16px;
+  --wire: #1f3d2c;
+  --bloom: 0%;
+  --snow-shadow: drop-shadow(0 1px 1.5px rgba(52, 84, 122, 0.22));
+  --cane-shadow: drop-shadow(0 0 1px rgba(52, 84, 122, 0.45))
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+html[data-season="christmas"][data-theme="dark"] {
+  --accent: #f0c267;
+  --accent-hover: #f8dc9c;
+  --bg-page: #0e1613;
+  --bg-subtle: #16221d;
+  --text-secondary: #c9cdc9;
+  --text-muted: #9aa39d;
+  --border: #25352e;
+  --border-strong: #41574c;
+  --portrait-bg: #1d4532;
+
+  --wire: #2f5a43;
+  --bloom: 100%;
+  --snow-shadow: none;
+  --cane-shadow: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+html[data-season="christmas"][data-theme="light"] .masthead-banner-photo {
+  background-image: url("assets/header-christmas-light.webp");
+}
+
+html[data-season="christmas"][data-theme="dark"] .masthead-banner-photo {
+  background-image: url("assets/header-christmas-dark.webp");
+}
+
+/* The rowing boat is cut from the summer paintings and has no place on the
+   winter water. */
+html[data-season="christmas"] .masthead-boat {
+  display: none;
+}
+
+html[data-season="christmas"] .masthead-banner {
+  border-bottom-color: #1d2a24;
+}
+
+/* Room for the lights to hang clear of the hat, and for the wreath between
+   the portrait and the text. */
+html[data-season="christmas"] .masthead-inner {
+  padding-top: 5.75rem;
+  column-gap: 3.5rem;
+}
+
+/* The bloom of the bulbs at either end reaches past the page edge. */
+.xmas-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+/* Snow lying along the sill the lights hang from, covering the wire where it
+   is pinned. */
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -5px;
+  left: -16px;
+  right: -16px;
+  box-sizing: border-box;
+  height: var(--drift);
+  border-style: solid;
+  border-width: 0 var(--drift);
+  border-image: url("assets/xmas-drift.webp") 0 80 fill / 0 var(--drift) round;
+  filter: var(--snow-shadow);
+}
+
+.xmas-lights svg {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.75;
+}
+
+/* Every bulb is two rendered frames: the glass with the power off, and the
+   same bulb lit with its bloom on top, so a flash only ever fades one layer. */
+.xmas-bulb {
+  position: absolute;
+  width: 19px;
+  height: 32px;
+  margin: -3px 0 0 -9.5px;
+  background: url("assets/xmas-bulbs-off.webp") var(--frame) 0 / 500% 100%
+    no-repeat;
+  transform: rotate(var(--lean));
+  transform-origin: 50% 3px;
+}
+
+/* A lit frame carries 90px of bloom on every side of its 120px bulb. */
+.xmas-bulb::after {
+  content: "";
+  position: absolute;
+  inset: -45% -75%;
+  background: url("assets/xmas-bulbs-on.webp") var(--frame) var(--bloom) / 500%
+    200% no-repeat;
+}
+
+/* Five colours take turns: each bulb burns for half the cycle and the colours
+   are a fifth of a cycle apart, so the flash runs along the string. */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-bulb::after {
+    animation: xmasFlash 2s ease-in-out infinite;
+    animation-delay: calc(var(--turn) * -0.4s);
+  }
+}
+
+@keyframes xmasFlash {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  55%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.xmas-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The hat shares the portrait's grid cell and its box, so it can sit on the
+   head and still reach past the circle that clips the photo. */
+.xmas-hat {
+  grid-area: 1 / 1 / 4 / 2;
+  position: relative;
+  z-index: 1;
+  width: 12rem;
+  height: 12rem;
+  pointer-events: none;
+}
+
+.xmas-hat::before {
+  content: "";
+  position: absolute;
+  left: -1.46%;
+  top: -29.24%;
+  width: 110.31%;
+  aspect-ratio: 900 / 760;
+  background: url("assets/santa-hat.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  /* Turned about the middle of the brim, so the hat stays on the forehead. */
+  transform-origin: 45.4% 63.3%;
+  transform: rotate(5deg);
+  z-index: 1;
+}
+
+/* The wreath's ring lies on the rim of the portrait circle. */
+.xmas-hat::after {
+  content: "";
+  position: absolute;
+  inset: -37.2%;
+  background: url("assets/xmas-wreath.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+html[data-season="christmas"] .section {
+  position: relative;
+  border-top-color: transparent;
+}
+
+/* The rendered cane is 72 long and 20 tall: a 6 cap either side of a stretch
+   that tiles, with 8 of headroom for the snow lying on the 12 bar. */
+html[data-season="christmas"] .section::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  height: 20px;
+  border-style: solid;
+  border-width: 0 6px;
+  border-image: url("assets/xmas-cane.webp") 0 30 fill / 0 6px round;
+  filter: var(--cane-shadow);
+}
+
+html[data-season="christmas"] .publication::before,
+html[data-season="christmas"] .game-card::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  height: var(--drift);
+  border-style: solid;
+  border-width: 0 var(--drift);
+  border-image: url("assets/xmas-drift.webp") 0 80 fill / 0 var(--drift) round;
+  filter: var(--snow-shadow);
+  pointer-events: none;
+}
+
+html[data-season="christmas"] .publication {
+  --pad-top: 1.75rem;
+  position: relative;
+}
+
+html[data-season="christmas"] .publication:first-of-type {
+  --pad-top: 0rem;
+}
+
+html[data-season="christmas"] .publication::before {
+  left: -6px;
+  top: calc(var(--pad-top) - 8px);
+  width: 100px;
+}
+
+html[data-season="christmas"] .game-card {
+  position: relative;
+}
+
+html[data-season="christmas"] .game-card::before {
+  z-index: 1;
+  left: -6px;
+  top: calc(var(--pad-top) - 8px);
+  width: calc(min(100%, 20rem) + 12px);
+}
+
+html[data-season="christmas"] .game-card {
+  --pad-top: 1.5rem;
+}
+
+html[data-season="christmas"] .project-grid > .game-card:nth-child(-n + 3) {
+  --pad-top: 0rem;
+}
+
+@media (max-width: 56rem) {
+  html[data-season="christmas"] .project-grid > .game-card:nth-child(3) {
+    --pad-top: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  html[data-season="christmas"] .masthead-inner {
+    padding-top: 5rem;
+  }
+
+  .xmas-hat {
+    grid-area: 1 / 1;
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+
+  /* The wreath reaches past the portrait on every side. */
+  html[data-season="christmas"] .portrait,
+  .xmas-hat {
+    margin: 0 0 2.5rem 1.25rem;
+  }
+
+  html[data-season="christmas"] .project-grid > .game-card:nth-child(2) {
+    --pad-top: 1.5rem;
+  }
+}
+
+html[data-season="christmas"][data-theme="dark"] body {
+  background: transparent;
+}
+
+html[data-season="christmas"][data-theme="dark"] body::before,
+html[data-season="christmas"][data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/xmas-stars.webp") 0 0 / 600px;
+  opacity: 0.7;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+html[data-season="christmas"][data-theme="dark"] body::after {
+  background-position: 230px 310px;
+  background-size: 780px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="christmas"][data-theme="dark"] body::before,
+  html[data-season="christmas"][data-theme="dark"] body::after {
+    animation: xmasStars 4.4s ease-in-out infinite;
+  }
+
+  html[data-season="christmas"][data-theme="dark"] body::after {
+    animation-delay: -2.2s;
+  }
+}
+
+@keyframes xmasStars {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.xmas-snowbank {
+  height: clamp(15rem, 29.4vw, 40rem);
+  margin-top: -1rem;
+  background: url("assets/xmas-yard.webp") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
+html[data-season="christmas"][data-theme="dark"] .xmas-snowbank {
+  background-image: url("assets/xmas-yard-night.webp");
+}
