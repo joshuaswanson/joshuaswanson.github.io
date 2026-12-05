@@ -322,22 +322,27 @@ html[data-theme="dark"] .masthead-boat {
 }
 
 /* ==========================================================================
-   Footer & Language Toggle
+   Footer & Banner Controls
    ========================================================================== */
 
 .site-footer {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  height: 4rem;
 }
 
-.site-footer-inner {
+/* The sky behind the controls can be white cloud, so they carry their own
+   dark ground. */
+.banner-controls {
+  align-self: flex-end;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 2.5rem 0 4rem;
-  border-top: 1px solid var(--border);
+  gap: 0.8rem;
+  padding: 0.5rem 0.7rem;
+  background: rgba(15, 17, 20, 0.5);
+}
+
+.banner-controls .theme-switch {
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .lang-switch,
@@ -365,31 +370,34 @@ html[data-theme="dark"] .masthead-boat {
   width: auto;
 }
 
+.lang-toggle svg,
+.theme-toggle svg {
+  transition:
+    opacity 0.07s ease-out,
+    filter 0.07s ease-out;
+}
+
 .lang-toggle svg {
-  filter: grayscale(1) opacity(0.45);
-  transition: filter 0.07s ease-out;
+  filter: grayscale(1);
+  opacity: 0.55;
 }
 
 .lang-toggle:hover svg,
 .lang-toggle.active svg {
   filter: none;
-}
-
-.theme-toggle {
-  color: var(--text-muted);
-  opacity: 0.55;
-  transition:
-    color 0.07s ease-out,
-    opacity 0.07s ease-out;
-}
-
-.theme-toggle:hover {
-  color: var(--text-secondary);
   opacity: 1;
 }
 
-.theme-toggle.active {
-  color: var(--accent);
+.theme-toggle {
+  color: #fff;
+}
+
+.theme-toggle svg {
+  opacity: 0.5;
+}
+
+.theme-toggle:hover svg,
+.theme-toggle.active svg {
   opacity: 1;
 }
 
