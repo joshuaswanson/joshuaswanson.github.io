@@ -1,15 +1,16 @@
 html[data-season="christmas"] {
   --accent: #b0202c;
   --accent-hover: #7f1620;
-  --bg-page: #dfeaf5;
+  --bg-page: #e3eef9;
   --bg-subtle: #d0dfee;
+  --sky: linear-gradient(to bottom, #e3eef9 calc(100% - 70rem), #a9cdf0);
   --text-secondary: #454a53;
   --text-muted: #5c6470;
   --border: #bfd0e1;
   --border-strong: #93a9c0;
   --portrait-bg: #1f5c40;
 
-  --drift: 16px;
+  --drift: 20px;
   --wire: #1f3d2c;
   --bloom: 0%;
   --snow-shadow: drop-shadow(0 1px 1.5px rgba(52, 84, 122, 0.22));
@@ -20,12 +21,13 @@ html[data-season="christmas"] {
 html[data-season="christmas"][data-theme="dark"] {
   --accent: #f0c267;
   --accent-hover: #f8dc9c;
-  --bg-page: #0e1613;
-  --bg-subtle: #16221d;
-  --text-secondary: #c9cdc9;
-  --text-muted: #9aa39d;
-  --border: #25352e;
-  --border-strong: #41574c;
+  --bg-page: #0b1429;
+  --bg-subtle: #14213e;
+  --sky: linear-gradient(to bottom, #0b1429 calc(100% - 70rem), #24406f);
+  --text-secondary: #c8cfdb;
+  --text-muted: #98a4b8;
+  --border: #22335a;
+  --border-strong: #3e5584;
   --portrait-bg: #1d4532;
 
   --wire: #2f5a43;
@@ -49,7 +51,7 @@ html[data-season="christmas"] .masthead-boat {
 }
 
 html[data-season="christmas"] .masthead-banner {
-  border-bottom-color: #1d2a24;
+  border-bottom-color: #16233f;
 }
 
 /* Room for the lights to hang clear of the hat, and for the wreath between
@@ -75,10 +77,11 @@ html[data-season="christmas"] .masthead-inner {
 .xmas-lights::before {
   content: "";
   position: absolute;
+  --drift: 28px;
   z-index: 1;
-  top: -5px;
-  left: -16px;
-  right: -16px;
+  top: -10px;
+  left: -28px;
+  right: -28px;
   box-sizing: border-box;
   height: var(--drift);
   padding: 0 var(--drift);
@@ -92,7 +95,7 @@ html[data-season="christmas"] .masthead-inner {
   background-size:
     var(--drift) 100%,
     var(--drift) 100%,
-    calc(var(--drift) * 3) 100%;
+    calc(var(--drift) * 6) 100%;
   background-repeat: no-repeat, no-repeat, round no-repeat;
   background-origin: padding-box, padding-box, content-box;
   background-clip: padding-box, padding-box, content-box;
@@ -250,7 +253,7 @@ html[data-season="christmas"] .game-card::before {
   background-size:
     var(--drift) 100%,
     var(--drift) 100%,
-    calc(var(--drift) * 3) 100%;
+    calc(var(--drift) * 6) 100%;
   background-repeat: no-repeat, no-repeat, round no-repeat;
   background-origin: padding-box, padding-box, content-box;
   background-clip: padding-box, padding-box, content-box;
@@ -268,9 +271,9 @@ html[data-season="christmas"] .publication:first-of-type {
 }
 
 html[data-season="christmas"] .publication::before {
-  left: -6px;
-  top: calc(var(--pad-top) - 8px);
-  width: 100px;
+  left: 3px;
+  top: calc(var(--pad-top) - 10px);
+  width: 82px;
 }
 
 html[data-season="christmas"] .game-card {
@@ -279,9 +282,9 @@ html[data-season="christmas"] .game-card {
 
 html[data-season="christmas"] .game-card::before {
   z-index: 1;
-  left: -6px;
-  top: calc(var(--pad-top) - 8px);
-  width: calc(min(100%, 20rem) + 12px);
+  left: 4px;
+  top: calc(var(--pad-top) - 10px);
+  width: calc(min(100%, 20rem) - 8px);
 }
 
 html[data-season="christmas"] .game-card {
@@ -320,7 +323,13 @@ html[data-season="christmas"] .project-grid > .game-card:nth-child(-n + 3) {
   }
 }
 
-html[data-season="christmas"][data-theme="dark"] body {
+/* The sky is painted on the root so it runs the whole length of the page and
+   brightens toward the horizon behind the snowbank. */
+html[data-season="christmas"] {
+  background: var(--sky);
+}
+
+html[data-season="christmas"] body {
   background: transparent;
 }
 

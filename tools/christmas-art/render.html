@@ -25,6 +25,8 @@ function stage(grounded = true, wide = false) {
   scene.environment = envMap;
   const sun = NIGHT ? new THREE.DirectionalLight(0x9db8ff, 2.6) : new THREE.DirectionalLight(0xfff1dc, 3.0);
   sun.position.set(-2.2, 7.5, 7);
+  // A sun from the side rakes across the snowbank and models its slopes.
+  if (wide && !NIGHT) sun.position.set(-7, 6.5, 6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
   sun.shadow.camera.left = -5; sun.shadow.camera.right = 5;
@@ -34,7 +36,7 @@ function stage(grounded = true, wide = false) {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
-  scene.add(NIGHT ? new THREE.HemisphereLight(0x5f84d8, 0x1c2c52, 1.1) : new THREE.HemisphereLight(0xd6e8ff, 0x6f88ad, 0.5));
+  scene.add(NIGHT ? new THREE.HemisphereLight(0x5f84d8, 0x1c2c52, 1.1) : new THREE.HemisphereLight(0xd6e8ff, 0x6f88ad, wide ? 0.3 : 0.5));
   const rim = new THREE.DirectionalLight(0x9fc4ff, 0.9);
   rim.position.set(5, 3, -4);
   scene.add(rim);
@@ -620,20 +622,20 @@ function wreath() {
   return g;
 }
 
-// A snow drift 8 wide lying along X: 1.6 of rounded end either side of a 4.8
+// A snow drift 12.8 wide lying along X: 1.6 of rounded end either side of a 9.6
 // stretch whose shape repeats, so the stretch can be tiled to any length.
 function drift() {
-  const PERIOD = 4.8, HALF = 4;
+  const PERIOD = 9.6, HALF = 6.4;
   const wrap = (d) => d - PERIOD * Math.round(d / PERIOD);
   const drip = (x, at, width) => Math.exp(-((wrap(x - at) / width) ** 2));
-  const top = (x) => 0.6 + 0.07 * Math.sin((2 * Math.PI * x) / PERIOD + 1) + 0.04 * Math.sin((6 * Math.PI * x) / PERIOD);
-  const bottom = (x) => -0.08 - 0.5 * drip(x, -1.35, 0.17) - 0.26 * drip(x, 0.35, 0.2) - 0.56 * drip(x, 1.75, 0.15) - 0.12 * drip(x, -0.4, 0.3);
+  const top = (x) => 0.54 + 0.11 * Math.sin((2 * Math.PI * x) / PERIOD + 1) + 0.08 * Math.sin((4 * Math.PI * x) / PERIOD) + 0.04 * Math.sin((10 * Math.PI * x) / PERIOD + 2);
+  const bottom = (x) => -0.08 - 0.6 * drip(x, -2.4, 1.4) - 0.38 * drip(x, 2.3, 0.85);
   const NX = 800, NA = 28;
   const geo = new THREE.PlaneGeometry(1, 1, NX, NA);
   const p = geo.attributes.position;
   for (let k = 0; k < p.count; k++) {
     const x = (p.getX(k)) * 2 * HALF * 0.985, around = (p.getY(k) + 0.5) * Math.PI * 2;
-    const end = Math.sqrt(Math.max(0, 1 - Math.max(0, (Math.abs(x) - 2.8) / 1.14) ** 2));
+    const end = Math.sqrt(Math.max(0, 1 - Math.max(0, (Math.abs(x) - 5.2) / 1.14) ** 2));
     const middle = (top(x) + bottom(x)) / 2, half = ((top(x) - bottom(x)) / 2) * end;
     const lift = (top(x) - 0.3) * (1 - end);
     p.setXYZ(k, x, middle * end + lift * 0.3 + half * Math.cos(around) + 0.25 * (1 - end), 0.3 * end * Math.sin(around));
@@ -641,6 +643,7 @@ function drift() {
   geo.computeVertexNormals();
   const snow = mesh(geo, snowMat.clone());
   snow.material.side = THREE.DoubleSide;
+  snow.material.color.set(0xe3ecf8);
   return snow;
 }
 
@@ -741,7 +744,8 @@ function starTile() {
 function terrainHeight(x, z) {
   const roll = 0.16 * Math.sin(x * 0.55 + 1.3) + 0.1 * Math.sin(x * 1.3 + z * 0.9) + 0.07 * Math.sin(z * 1.7 + x * 0.4);
   const far = THREE.MathUtils.smoothstep(-z, 2, 13);
-  const ridge = 1.5 * Math.sin(x * 0.2 + 0.6) + 0.9 * Math.sin(x * 0.47 + 2.1) + 0.45 * Math.sin(x * 1.05);
+  const swell = (at, width) => Math.exp(-(((x - at) / width) ** 2));
+  const ridge = 2.1 * swell(10.5, 9) + 1.8 * swell(-13, 8.5) - 0.3 + 0.1 * Math.sin(x * 0.6 + 1);
   return roll * (1 - 0.6 * far) + far * (1.6 + ridge);
 }
 
@@ -764,7 +768,7 @@ function yard() {
     if (thing.userData.star) thing.userData.star.rotation.y = -turn;
     g.add(thing);
   }
-  place(snowman(), -4.1, 0.6, 1.08);
+  place(snowman(), -2.7, 0.6, 1.08);
   place(tree(11), 3.4, 0, 0.95);
   place(tree(23), 6.3, -1.9, 0.64, 1.1);
   place(tree(37), -9.2, -2.6, 0.55, 2.3);
@@ -779,7 +783,7 @@ let pending = [];
 function shoot(id, build, w, h, eye, look, fov, grounded = true, wide = false, night = false, span = 0) {
   NIGHT = night;
   renderer.setSize(w, h);
-  renderer.toneMappingExposure = night ? 0.5 : wide ? 1.25 : 1.0;
+  renderer.toneMappingExposure = night ? 0.5 : wide ? 1.05 : 1.0;
   const scene = stage(grounded, wide);
   if (span) {
     const underlight = new THREE.DirectionalLight(0xe6eefb, 1.6);
@@ -809,7 +813,7 @@ try {
   shoot("yard", yard, 2720, 800, [0, 3.4, 21], [0, 2.35, 0], 19, false, true);
   shoot("yard_night", yard, 2720, 800, [0, 3.4, 21], [0, 2.35, 0], 19, false, true, true);
   shoot("wreath", wreath, 960, 960, [0, 0, 10], [0, 0, 0], 19, false);
-  shoot("drift", drift, 1600, 320, [0, 0, 20], [0, 0, 0], 0, false, false, false, 8);
+  shoot("drift", drift, 2560, 320, [0, 0, 20], [0, 0, 0], 0, false, false, false, 12.8);
   shoot("cane", cane, 2700, 400, [0, 0.4, 20], [0, 0.4, 0], 0, false, false, false, 13.5);
   starTile();
   shoot("hat", hat, 900, 760, [0, 0.35, 10], [0.12, 0.3, 0], 14, false);
