@@ -32,7 +32,9 @@ jet.mp3  m_cel  https://sfxfree.com/sound/fs-534856-jet-engine-ground-test
 
 scrape.mp3  Metal Scraping Concrete Slab by dslrguide (CC0), trimmed and level matched
 https://sfxfree.com/sound/fs-321488-metal-scraping-concrete-slab
-snap.mp3  Kenney Impact Sounds (CC0), impactWood_heavy_001.ogg and impactPlank_medium_003.ogg
+snap.mp3  CC0 wood break and falling tree, layered, retimed and filtered
+egomassive  https://sfxfree.com/sound/fs-536777-wooden-furniture-break-crash
+ecfike  https://sfxfree.com/sound/fs-139952-falling-tree-crash
 
 CC0 recordings via SFX Free, filtered and level matched
 crash.mp3  qubodup  https://sfxfree.com/sound/fs-151624-metallic-car-crash-clank
