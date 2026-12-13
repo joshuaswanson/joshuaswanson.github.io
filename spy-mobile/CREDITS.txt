@@ -1,0 +1,41 @@
+Sound effects by Kenney, released under CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/sci-fi-sounds
+https://kenney.nl/assets/interface-sounds
+
+Trimmed, converted to mono MP3 and mixed in game. Original filenames follow.
+latch.mp3  metalLatch.ogg
+ratchet.mp3  metalClick.ogg
+open.mp3  doorOpen_1.ogg
+close.mp3  doorClose_1.ogg
+bolt.mp3  doorClose_4.ogg
+plate.mp3  impactPlate_heavy_003.ogg
+clank.mp3  impactPlate_heavy_000.ogg
+body.mp3  impactPunch_heavy_003.ogg
+surge.mp3  thrusterFire_001.ogg
+turbine.mp3  thrusterFire_004.ogg
+bass.mp3  lowFrequency_explosion_001.ogg
+
+CC0 recordings via SFX Free, trimmed and level matched for playback
+pressure.mp3  NeoSpica  https://sfxfree.com/sound/fs-425090-pneumatic-hatch-pressure-release
+servo.mp3  Audionauten  https://sfxfree.com/sound/fs-448375-pneumatic-robot-arm-servo
+slide.mp3  https://sfxfree.com/sound/fs-171705-pneumatic-sci-fi-door-slide
+press.mp3  vestibule-door  https://sfxfree.com/sound/fs-668993-heavy-industrial-metal-press
+
+Vehicle loops, CC0 via SFX Free. Edited, filtered and looped for runtime playback.
+idle.wav, motor.wav (cycle-aligned, circular overlap)  https://sfxfree.com/sound/fs-585215-sports-car-sport-mode-launch
+engine.mp3  https://sfxfree.com/sound/fs-242739-automobile-engine-throttle-rev
+rotor.mp3  qubodup  https://sfxfree.com/sound/fs-187681-helicopter-rotor-loop
+jet.mp3  m_cel  https://sfxfree.com/sound/fs-534856-jet-engine-ground-test
+
+scrape.mp3  Metal Scraping Concrete Slab by dslrguide (CC0), trimmed and level matched
+https://sfxfree.com/sound/fs-321488-metal-scraping-concrete-slab
+snap.mp3  Kenney Impact Sounds (CC0), impactWood_heavy_001.ogg and impactPlank_medium_003.ogg
+
+CC0 recordings via SFX Free, filtered and level matched
+crash.mp3  qubodup  https://sfxfree.com/sound/fs-151624-metallic-car-crash-clank
+waves.mp3  Lydmakeren  https://sfxfree.com/sound/fs-510899-gentle-sea-waves-lapping
+bubbles.mp3  Perel  https://sfxfree.com/sound/fs-173439-submerged-underwater-bubble-ambience
+splash.mp3  qubodup  https://sfxfree.com/sound/fs-442773-heavy-water-plunge-splash

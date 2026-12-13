@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAKO X-05 • Transformation studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 47%,#234257 0%,#101e2b 45%,#060b12 82%);color:#f4f9ff;font:14px Arial,sans-serif;overflow:hidden;height:100dvh;--ice:#61f6ff;--pad:clamp(15px,4vw,70px)}
+canvas{position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+header,section,nav,footer{position:absolute;display:flex;align-items:center}
+header{left:var(--pad);right:var(--pad);top:4.5%;gap:12px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+#logo{width:44px;height:34px;fill:var(--ice);stroke:none}
+strong{font:bold italic 21px Arial;letter-spacing:4px}small{border-left:1px solid #536474;padding-left:17px;font:13px monospace;letter-spacing:2px;color:#b1bfcb}
+button{color:#c3d1df;background:#0e1926b0;border:1px solid #ffffff24;border-radius:10px;display:grid;place-items:center;cursor:pointer;height:42px;width:42px;transition:.22s}
+button:hover{background:#203547;color:white}button[aria-pressed=true]{color:var(--ice);background:#143341;border-color:#50deefaa}
+section{pointer-events:none;top:15%;left:var(--pad);align-items:flex-start;flex-direction:column}
+label{color:var(--ice);text-transform:uppercase;letter-spacing:2.5px;font:12px monospace;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+label:before{content:"";width:27px;height:2px;background:currentColor}h1{margin:7px 0;font:italic 950 clamp(28px,3.8vw,64px)/1 Arial;letter-spacing:-.045em;text-transform:uppercase}
+nav,footer{left:50%;transform:translateX(-50%)}nav{bottom:8%;width:min(760px,92%);gap:8px}
+nav button{flex:1;height:clamp(76px,11vh,106px);font:600 13px Arial;gap:6px;padding:10px 0 13px;position:relative;background:linear-gradient(#162231e6,#0b131dee);border-radius:13px}
+nav svg{width:76%;max-width:90px;height:38px;stroke-width:1.9;fill:currentColor;stroke:none}
+nav button[aria-pressed=true]{background:linear-gradient(#103340,#12506580);box-shadow:inset 0 0 24px #48edff13,0 0 22px #23d9ff0e}
+nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;width:32%;height:3px;background:var(--ice);box-shadow:0 0 12px cyan;border-radius:2px}
+footer{bottom:3%;gap:10px;color:#94a9bb;white-space:nowrap;font-size:12px}@media(max-width:680px){small,footer .keys{display:none}header{gap:7px}strong{font-size:15px;letter-spacing:2px}#logo{width:30px}header button{width:36px;height:36px}nav{gap:4px;width:96%}nav button{font-size:clamp(9px,2.6vw,12px);height:72px;gap:1px}nav svg{width:90%}section{top:16%}}
+@media(max-height:550px){section{top:20%}footer{display:none}nav{bottom:3%;width:68%}nav button{height:54px;font-size:10px;gap:0;padding:2px 0 6px}nav svg{height:26px}h1{font-size:22px}}
+
+#drive{display:flex;justify-content:center;gap:7px;width:108px;margin-left:auto;font:bold 11px Arial;letter-spacing:1.5px}
+h1,nav,nav button,nav svg{transition:width .54s ease,height .54s ease,bottom .54s ease,font-size .54s ease,opacity .28s ease,padding .54s ease}
+#bearing{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#081b2abf;border:1px solid #d5faff65;box-shadow:0 2px 8px #001c3059}
+.driving #bearing.visible{opacity:1}
+#bearing svg{width:21px;height:21px;fill:var(--ice);stroke:none}
+.driving section{text-shadow:0 2px 8px #000}
+.driving h1{font-size:clamp(18px,2.4vw,36px)}
+.driving nav{width:min(590px,90%);bottom:7%}
+.driving nav button{height:46px;padding:4px;display:flex;justify-content:center;font-size:12px}
+.driving nav svg{width:0;height:0;opacity:0}
+.driving footer{color:white;text-shadow:0 1px 5px #000}
+@media(max-width:760px){#drive{width:36px}#drive span{display:none}.driving nav button{font-size:10px}.driving footer{font-size:10px}}
+@media(max-width:460px){footer .keys{display:none}}
+@media(max-width:405px){strong{letter-spacing:1px}#logo{display:none}}
+nav button:disabled{opacity:.34;cursor:not-allowed;filter:grayscale(1)}
+.driving header{filter:drop-shadow(0 1px 3px #051e33aa)}
+.driving header small{color:white}
+</style></head>
+<body>
+<canvas aria-label="Interactive 3D vehicle"></canvas>
+<header><svg id="logo" viewBox="0 0 48 36"><path d="M0 29L15 10L20 19L39 2L33 18L48 12L37 29H28L34 21L23 26L26 19L17 29L14 22L9 29Z"/></svg><strong>MAKO</strong><small>X-05</small>
+<button id="drive" title="Drive / Studio" aria-pressed="false" aria-label="Drive or return to studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 10h20M12 22v-8l-9-4m9 4 9-4"/></svg><span>DRIVE</span></button>
+</header>
+<div id="bearing" role="img" aria-label="Direction to island"><svg viewBox="0 0 24 24"><path d="M12 1 21 22 12 17 3 22Z"/></svg></div>
+<section aria-live="polite"><label>Mode 01 / 05</label><h1>Sports car</h1></section>
+<nav aria-label="Vehicle modes"></nav>
+<footer><span class="keys">WASD to drive</span></footer>
+<script src="mako.js"></script></body></html>
