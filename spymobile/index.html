@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Spymobile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 47%,#234257 0%,#101e2b 45%,#060b12 82%);color:#f4f9ff;font:14px Arial,sans-serif;overflow:hidden;height:100dvh;--ice:#61f6ff;--pad:clamp(15px,4vw,70px)}
+canvas{position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+header,section,nav,footer{position:absolute;display:flex;align-items:center}
+header{left:var(--pad);right:var(--pad);top:4.5%;gap:12px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+#logo{width:44px;height:34px;fill:var(--ice);stroke:none}
+strong{font:bold italic 21px Arial;letter-spacing:4px}
+button{color:#c3d1df;background:#0e1926b0;border:1px solid #ffffff24;border-radius:10px;display:grid;place-items:center;cursor:pointer;height:42px;width:42px;transition:.22s}
+button:hover{background:#203547;color:white}button[aria-pressed=true]{color:var(--ice);background:#143341;border-color:#50deefaa}
+section{pointer-events:none;top:15%;left:var(--pad);align-items:flex-start;flex-direction:column}
+label{color:var(--ice);text-transform:uppercase;letter-spacing:2.5px;font:12px monospace;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+label:before{content:"";width:27px;height:2px;background:currentColor}h1{margin:7px 0;font:italic 950 clamp(28px,3.8vw,64px)/1 Arial;letter-spacing:-.045em;text-transform:uppercase}
+nav,footer{left:50%;transform:translateX(-50%)}nav{bottom:8%;width:min(760px,92%);gap:8px}
+nav button{flex:1;height:clamp(76px,11vh,106px);font:600 13px Arial;gap:6px;padding:10px 0 13px;position:relative;background:linear-gradient(#162231e6,#0b131dee);border-radius:13px}
+nav svg{width:76%;max-width:90px;height:38px;stroke-width:1.9;fill:currentColor;stroke:none}
+nav button[aria-pressed=true]{background:linear-gradient(#103340,#12506580);box-shadow:inset 0 0 24px #48edff13,0 0 22px #23d9ff0e}
+nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;width:32%;height:3px;background:var(--ice);box-shadow:0 0 12px cyan;border-radius:2px}
+footer{bottom:3%;gap:10px;color:#94a9bb;white-space:nowrap;font-size:12px}@media(max-width:680px){footer .keys{display:none}header{gap:7px}strong{font-size:15px;letter-spacing:2px}#logo{width:30px}header button{width:36px;height:36px}nav{gap:4px;width:96%}nav button{font-size:clamp(9px,2.6vw,12px);height:72px;gap:1px}nav svg{width:90%}section{top:16%}}
+@media(max-height:550px){section{top:20%}footer{display:none}nav{bottom:3%;width:68%}nav button{height:54px;font-size:10px;gap:0;padding:2px 0 6px}nav svg{height:26px}h1{font-size:22px}}
+
+#drive{display:flex;justify-content:center;gap:7px;width:108px;margin-left:auto;font:bold 11px Arial;letter-spacing:1.5px}
+h1,nav,nav button,nav svg{transition:width .54s ease,height .54s ease,bottom .54s ease,font-size .54s ease,opacity .28s ease,padding .54s ease}
+#bearing{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#081b2abf;border:1px solid #d5faff65;box-shadow:0 2px 8px #001c3059}
+.driving #bearing.visible{opacity:1}
+#bearing svg{width:21px;height:21px;fill:var(--ice);stroke:none}
+.driving section{text-shadow:0 2px 8px #000}
+.driving h1{font-size:clamp(18px,2.4vw,36px)}
+.driving nav{width:min(720px,92%);bottom:7%}
+.driving nav button{height:65px;padding:4px 0 9px;gap:0;font-size:12px}
+.driving nav svg{width:76%;height:28px}
+.driving footer{color:white;text-shadow:0 1px 5px #000}
+@media(max-width:760px){#drive{width:36px}#drive span{display:none}.driving nav button{font-size:10px}.driving footer{font-size:10px}}
+@media(max-width:460px){footer .keys{display:none}}
+@media(max-width:405px){strong{letter-spacing:1px}#logo{display:none}}
+nav button:disabled{opacity:.34;cursor:not-allowed;filter:grayscale(1)}
+.driving header{filter:drop-shadow(0 1px 3px #051e33aa)}
+html,body{overscroll-behavior:none}
+body{--left:max(var(--pad),env(safe-area-inset-left));--right:max(var(--pad),env(safe-area-inset-right));--bottom:max(12px,env(safe-area-inset-bottom))}
+button,header,section,nav,#pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+canvas{touch-action:none}
+#pad{display:none;pointer-events:none}
+#pad button{pointer-events:auto;touch-action:none}
+@media(any-pointer:coarse),(max-width:760px){
+ footer{display:none}
+ header{top:max(12px,env(safe-area-inset-top));left:var(--left);right:var(--right);gap:8px}
+ #drive{width:98px;height:44px;background:#0b1a2cca}
+ #drive span{display:inline}
+ #logo{display:block;width:28px}
+ strong{font-size:16px;letter-spacing:1px}
+ section{left:var(--left);top:calc(max(12px,env(safe-area-inset-top)) + 62px)}
+ label{font-size:10px}
+ nav,.driving nav{width:min(720px,calc(100% - var(--left) - var(--right)));bottom:var(--bottom);gap:5px}
+ nav button,.driving nav button{min-width:0;font-size:clamp(9px,2.55vw,12px);padding:5px 0 8px;gap:0;transition:background .15s,border-color .15s}
+ nav button{height:clamp(60px,10dvh,84px)}
+ nav svg{width:95%;height:30px}
+ .driving nav svg{width:92%;height:23px}
+ .driving nav button{height:54px;background:#071528d9;border-radius:11px}
+ .driving nav button[aria-pressed=true]{background:#0b4352ed}
+ .driving nav button:disabled{opacity:.58}
+ .driving #pad{display:flex;align-items:end;justify-content:space-between;position:absolute;left:var(--left);right:var(--right);bottom:var(--bottom)}
+ #pad div{display:flex;gap:7px;position:relative}
+ #pad button{width:clamp(54px,16vw,74px);height:clamp(54px,16vw,74px);border-radius:50%;background:#061628b8;border:1px solid #defaff88;box-shadow:0 3px 14px #0003,inset 0 0 14px #91eaff12;color:white;transition:background .09s,color .09s}
+ #pad svg{pointer-events:none;width:29px;height:29px;stroke-width:2.4}
+ #pad button[data-key=w]{border-color:var(--ice);color:var(--ice)}
+ #pad button.held,#pad button[aria-pressed=true]{color:#052832;background:var(--ice);border-color:white}
+ #pad #drift{position:absolute;bottom:calc(100% + 8px);left:0;border-radius:15px;height:44px;width:78px;font:bold 10px Arial;letter-spacing:1.6px}
+ #drift[hidden]{display:none}
+}
+@media(max-width:699px),(any-pointer:coarse) and (orientation:portrait){
+ body{--pad-clearance:135}
+ .driving #pad{bottom:calc(var(--bottom) + 65px)}
+ .driving nav{width:calc(100% - 16px)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ header{top:max(6px,env(safe-area-inset-top))}
+ section{top:calc(max(6px,env(safe-area-inset-top)) + 49px)}
+ section label,.driving section{display:none}
+ h1{font-size:18px;margin:0}
+ nav button{height:49px;font-size:10px;padding:1px 0 5px}
+ nav svg{height:24px}
+}
+@media(orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:760px){
+ body{--pad-clearance:88}
+ .driving #pad{bottom:var(--bottom)}
+ .driving nav{width:min(480px,calc(100% - 340px - 2 * max(var(--left),var(--right))))}
+ .driving nav button{height:48px;font-size:0;padding:2px}
+ .driving nav svg{width:96%;height:30px;opacity:1}
+}
+@media(orientation:landscape) and (max-width:735px){
+ .driving nav{top:max(6px,env(safe-area-inset-top));bottom:auto;width:clamp(240px,58%,310px)}
+ .driving header strong,.driving #drive span{display:none}
+ .driving #drive{width:44px}
+ #pad button{width:55px;height:55px}
+}
+
+</style></head>
+<body>
+<canvas aria-label="Interactive 3D vehicle"></canvas>
+<header><svg id="logo" viewBox="0 0 48 36"><path d="M0 29L15 10L20 19L39 2L33 18L48 12L37 29H28L34 21L23 26L26 19L17 29L14 22L9 29Z"/></svg><strong>Spymobile</strong>
+<button id="drive" title="Drive / Studio" aria-pressed="false" aria-label="Drive or return to studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 10h20M12 22v-8l-9-4m9 4 9-4"/></svg><span>DRIVE</span></button>
+</header>
+<div id="bearing" role="img" aria-label="Direction to island"><svg viewBox="0 0 24 24"><path d="M12 1 21 22 12 17 3 22Z"/></svg></div>
+<section aria-live="polite"><label>Mode 01 / 05</label><h1>Sports car</h1></section>
+<nav aria-label="Vehicle modes"></nav>
+<footer><span class="keys">WASD to drive</span></footer>
+<div id="pad" role="group" aria-label="Driving controls">
+ <div>
+  <button id="drift" aria-pressed="false">DRIFT</button>
+  <button data-key="a" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button data-key="d" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+ <div>
+  <button data-key="s" aria-label="Slow down or reverse"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+  <button data-key="w" aria-label="Accelerate"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+ </div>
+</div>
+<script src="spymobile.js?v=6ec4377816"></script></body></html>
