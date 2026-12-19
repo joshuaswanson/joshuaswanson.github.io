@@ -41,3 +41,7 @@ crash.mp3  qubodup  https://sfxfree.com/sound/fs-151624-metallic-car-crash-clank
 waves.mp3  Lydmakeren  https://sfxfree.com/sound/fs-510899-gentle-sea-waves-lapping
 bubbles.mp3  Perel  https://sfxfree.com/sound/fs-173439-submerged-underwater-bubble-ambience
 splash.mp3  qubodup  https://sfxfree.com/sound/fs-442773-heavy-water-plunge-splash
+
+gun.mp3  CC0 1.0 via SFX Free. Layered, filtered, shortened and level matched.
+Assault Rifle Single Shot by LeMudCrab  https://sfxfree.com/sound/fs-163457-assault-rifle-single-shot
+Single Machine Gun Shot by pgi  https://sfxfree.com/sound/fs-212607-single-machine-gun-shot
