@@ -45,3 +45,10 @@ splash.mp3  qubodup  https://sfxfree.com/sound/fs-442773-heavy-water-plunge-spla
 gun.mp3  CC0 1.0 via SFX Free. Layered, filtered, shortened and level matched.
 Assault Rifle Single Shot by LeMudCrab  https://sfxfree.com/sound/fs-163457-assault-rifle-single-shot
 Single Machine Gun Shot by pgi  https://sfxfree.com/sound/fs-212607-single-machine-gun-shot
+
+Gun mechanisms, CC0 1.0 via SFX Free. Trimmed, retimed, filtered and layered.
+gun-deploy.wav  Mech Joint Servo Movement by Breviceps  https://sfxfree.com/sound/fs-505670-mech-joint-servo-movement
+gun-deploy.wav  Pressurized Pneumatic Air Release by UsuarioLeal  https://sfxfree.com/sound/fs-446513-pressurized-pneumatic-air-release
+gun-deploy.wav  Machine Gun Bolt Reload by ken788  https://sfxfree.com/sound/fs-386777-machine-gun-bolt-reload
+gun-stow.wav  Sci Fi Mech Transformation by JarredGibb  https://sfxfree.com/sound/fs-217621-sci-fi-mech-transformation
+gun-stow.wav  Robotic Hatch Clank by SpeedY  https://sfxfree.com/sound/fs-62905-robotic-hatch-clank
