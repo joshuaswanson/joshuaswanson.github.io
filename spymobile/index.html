@@ -1,14 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Spymobile</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23071422%22%2F%3E%3Cpath%20fill%3D%22%2361f6ff%22%20transform%3D%22translate%280%208%29%22%20d%3D%22M18%203H46L40%2010H19L16%2013H35L40%2018L30%2029H2L8%2022H29L32%2019H13L8%2014Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 47%,#234257 0%,#101e2b 45%,#060b12 82%);color:#f4f9ff;font:14px Arial,sans-serif;overflow:hidden;height:100dvh;--ice:#61f6ff;--pad:clamp(15px,4vw,70px)}
 canvas{position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
 header,section,nav,footer{position:absolute;display:flex;align-items:center}
 header{left:var(--pad);right:var(--pad);top:4.5%;gap:12px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
-#logo{width:44px;height:34px;fill:var(--ice);stroke:none}
-strong{font:bold italic 21px Arial;letter-spacing:4px}
+.brand{display:flex;align-items:center;gap:9px;pointer-events:none}
+#logo{width:42px;height:auto;stroke:none}
+.driving .brand{background:#061322e8;padding:6px 11px 6px 8px;border-radius:8px}
+strong{font:italic 900 20px/1 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
 button{color:#c3d1df;background:#0e1926b0;border:1px solid #ffffff24;border-radius:10px;display:grid;place-items:center;cursor:pointer;height:42px;width:42px;transition:.22s}
 button:hover{background:#203547;color:white}button[aria-pressed=true]{color:var(--ice);background:#143341;border-color:#50deefaa}
 section{pointer-events:none;top:15%;left:var(--pad);align-items:flex-start;flex-direction:column}
@@ -35,7 +38,7 @@ h1,nav,nav button,nav svg{transition:width .54s ease,height .54s ease,bottom .54
 .driving footer{color:white;text-shadow:0 1px 5px #000}
 @media(max-width:760px){#drive{width:36px}#drive span{display:none}.driving nav button{font-size:10px}.driving footer{font-size:10px}}
 @media(max-width:460px){footer .keys{display:none}}
-@media(max-width:405px){strong{letter-spacing:1px}#logo{display:none}}
+
 nav button:disabled{opacity:.34;cursor:not-allowed;filter:grayscale(1)}
 .driving header{filter:drop-shadow(0 1px 3px #051e33aa)}
 html,body{overscroll-behavior:none}
@@ -50,8 +53,8 @@ canvas{touch-action:none}
  header{top:max(12px,env(safe-area-inset-top));left:var(--left);right:var(--right);gap:8px}
  #drive{width:98px;height:44px;background:#0b1a2cca}
  #drive span{display:inline}
- #logo{display:block;width:28px}
- strong{font-size:16px;letter-spacing:1px}
+ #logo{width:30px}.brand{gap:6px}
+ strong{font-size:clamp(12px,3.8vw,16px);letter-spacing:1px}
  section{left:var(--left);top:calc(max(12px,env(safe-area-inset-top)) + 62px)}
  label{font-size:10px}
  nav,.driving nav{width:min(720px,calc(100% - var(--left) - var(--right)));bottom:var(--bottom);gap:5px}
@@ -95,13 +98,21 @@ canvas{touch-action:none}
  .driving nav{top:max(6px,env(safe-area-inset-top));bottom:auto;width:clamp(240px,58%,310px)}
  .driving header strong,.driving #drive span{display:none}
  .driving #drive{width:44px}
+ .driving .brand{padding:5px}
  #pad button{width:55px;height:55px}
 }
 
+#loading{display:none}
+.preparing #loading{display:block;position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font:12px monospace;text-transform:uppercase;letter-spacing:2px;color:var(--ice);overflow:hidden;padding:12px 0;white-space:nowrap}
+#loading:after{content:"";display:block;margin-top:12px;height:2px;background:var(--ice);animation:scan 1.1s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateX(-76%)}to{transform:translateX(76%)}}
+.preparing nav,.preparing footer,.preparing #drive{visibility:hidden}
+.preparing canvas{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#loading:after{animation:none}}
 </style></head>
-<body>
+<body class="preparing">
 <canvas aria-label="Interactive 3D vehicle"></canvas>
-<header><svg id="logo" viewBox="0 0 48 36"><path d="M0 29L15 10L20 19L39 2L33 18L48 12L37 29H28L34 21L23 26L26 19L17 29L14 22L9 29Z"/></svg><strong>Spymobile</strong>
+<header><div class="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" aria-hidden="true"><path fill="#61f6ff" d="M18 3H46L40 10H19L16 13H35L40 18L30 29H2L8 22H29L32 19H13L8 14Z"/></svg><strong>Spymobile</strong></div>
 <button id="drive" title="Drive / Studio" aria-pressed="false" aria-label="Drive or return to studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 10h20M12 22v-8l-9-4m9 4 9-4"/></svg><span>DRIVE</span></button>
 </header>
 <div id="bearing" role="img" aria-label="Direction to island"><svg viewBox="0 0 24 24"><path d="M12 1 21 22 12 17 3 22Z"/></svg></div>
@@ -119,4 +130,5 @@ canvas{touch-action:none}
   <button data-key="w" aria-label="Accelerate"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
  </div>
 </div>
-<script src="spymobile.js?v=6ec4377816"></script></body></html>
+<div id="loading" role="status">Preparing vehicles</div>
+<script defer src="spymobile.js?v=58a1cf8b2b"></script></body></html>

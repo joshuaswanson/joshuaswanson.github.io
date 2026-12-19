@@ -1,0 +1,25 @@
+# Spymobile concept renders
+
+Generated with the built-in image generation tool. Each input was a front three-quarter WebKit capture of the corresponding original model. Each prompt combines the common direction below with its vehicle description.
+
+Use the supplied screenshot as the strict shape and camera reference for an original Spymobile spy vehicle. Create a single widescreen ultra photoreal high-end automotive studio photograph of the REAL manufactured version of this vehicle. One isolated vehicle only. Keep its front-left three-quarter view facing left, proportions, general silhouette, major components and smoked wraparound glass canopy. Upgrade the design with plausible engineered detailing, sculpted bodywork, metallic midnight petrol-blue clearcoat with ice silver shoulders, black woven carbon and machined titanium accents, fine electric cyan running lights. Big overhead strip light reflections, deep shadows, realistic satin dark slate studio floor, a single restrained cyan turntable ring, dark navy seamless background. Make the vehicle large and fully visible with margin. No people, no text, no logos, no UI.
+
+## [sports-car](sports-car.png)
+
+Low wide hypercar. Recessed triple projector headlamps below slim luminous white LED eyebrows, carbon splitter and aero canards, contrasting hood air extractors, swept side intakes with cyan lower edge, dark diamond cut multi-spoke wheels, red calipers, race wing with endplates.
+
+## [speedboat](speedboat.png)
+
+Offshore racing speedboat. Long sharp silver V bow, jet black twin side sponsons with silver top rails, a continuous cyan accent, aft shoulder cooling louvers, inset deck hatch and polished mooring cleats. No wheels.
+
+## [submarine](submarine.png)
+
+Compact deep sea exploration submarine. Rounded pressure hull, five round titanium rimmed portholes along the visible flank, black sonar nose cap with paired brilliant white circular diving lamps, horizontal cyan running light, reinforced ribs and periscope sail, short dive fins, shrouded tail propeller.
+
+## [jet](jet.png)
+
+Sleek twin-engine spy jet in flight configuration, long needle radome in graphite, silver swept folding wings with black panels, cyan trim and navigation lamps, exposed detailed turbine intakes flanking cockpit, twin swept tail fins with diagonal stripes. No landing gear.
+
+## [helicopter](helicopter.png)
+
+Compact turbine helicopter with four long rotor blades, detailed mechanical rotor linkages, streamlined turbine housings, shrouded tail fan, small gimballed chin camera and landing lights below nose, framed glass cabin, skid landing gear.
