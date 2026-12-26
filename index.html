@@ -806,54 +806,48 @@
         </article>
       </section>
 
-      <section class="section games" id="games">
-        <h2 class="section-heading" data-i18n="games-heading">Games</h2>
-        <p data-i18n="games-intro">Browser games I built for fun.</p>
+      <section class="section projects" id="projects">
+        <h2 class="section-heading" data-i18n="projects-heading">
+          Side Projects
+        </h2>
 
         <div class="project-grid">
-          <article class="project-card game-card">
-            <a
-              class="game-tile tile-bb"
-              href="https://joshuaswanson.github.io/battleship-bonanza/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Battleship Bonanza"
-            >
-              <span class="wm-bb" aria-hidden="true">
-                <span class="wm-bb-pop">
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title wm-game" aria-label="Battleship Bonanza">
+                <span class="wm-bb" aria-hidden="true">
+                  <span class="wm-bb-pop">
+                    <img
+                      class="wm-bb-burst"
+                      src="assets/bb-burst.webp"
+                      alt=""
+                      width="640"
+                      height="384"
+                    />
+                  </span>
                   <img
-                    class="wm-bb-burst"
-                    src="assets/bb-burst.webp"
+                    class="wm-bb-top"
+                    src="assets/bb-top.webp"
+                    alt=""
+                    width="640"
+                    height="384"
+                  />
+                  <img
+                    class="wm-bb-boat"
+                    src="assets/bb-boat.webp"
+                    alt=""
+                    width="640"
+                    height="384"
+                  />
+                  <img
+                    class="wm-bb-main"
+                    src="assets/bb-main.webp"
                     alt=""
                     width="640"
                     height="384"
                   />
                 </span>
-                <img
-                  class="wm-bb-top"
-                  src="assets/bb-top.webp"
-                  alt=""
-                  width="640"
-                  height="384"
-                />
-                <img
-                  class="wm-bb-boat"
-                  src="assets/bb-boat.webp"
-                  alt=""
-                  width="640"
-                  height="384"
-                />
-                <img
-                  class="wm-bb-main"
-                  src="assets/bb-main.webp"
-                  alt=""
-                  width="640"
-                  height="384"
-                />
-              </span>
-            </a>
-            <div class="project-body">
-              <h3 class="project-title game-name">Battleship Bonanza</h3>
+              </h3>
               <p
                 class="project-description"
                 data-i18n="project-battleship-desc"
@@ -889,203 +883,196 @@
             </div>
           </article>
 
-          <article class="project-card game-card">
-            <a
-              class="game-tile tile-cursed"
-              href="https://joshuaswanson.github.io/cursed-chess/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Cursed Chess"
-            >
-              <span class="wm-cursed" aria-hidden="true">
-                <svg
-                  class="wm-cursed-bot"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 200 200"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="cb-shell" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#ffffff" />
-                      <stop offset="0.6" stop-color="#f1eef5" />
-                      <stop offset="1" stop-color="#cfc8dc" />
-                    </linearGradient>
-                    <radialGradient id="cb-screen" cx="0.5" cy="0.45" r="0.75">
-                      <stop offset="0" stop-color="#232a4d" />
-                      <stop offset="0.7" stop-color="#151426" />
-                      <stop offset="1" stop-color="#0c0b14" />
-                    </radialGradient>
-                    <pattern
-                      id="cb-lines"
-                      width="4"
-                      height="4"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <rect
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title wm-game" aria-label="Cursed Chess">
+                <span class="wm-cursed" aria-hidden="true">
+                  <svg
+                    class="wm-cursed-bot"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 200 200"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="cb-shell" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffffff" />
+                        <stop offset="0.6" stop-color="#f1eef5" />
+                        <stop offset="1" stop-color="#cfc8dc" />
+                      </linearGradient>
+                      <radialGradient id="cb-screen" cx="0.5" cy="0.45" r="0.75">
+                        <stop offset="0" stop-color="#232a4d" />
+                        <stop offset="0.7" stop-color="#151426" />
+                        <stop offset="1" stop-color="#0c0b14" />
+                      </radialGradient>
+                      <pattern
+                        id="cb-lines"
                         width="4"
-                        height="1.3"
-                        fill="#9cc8ff"
-                        opacity="0.1"
-                      />
-                    </pattern>
-                    <clipPath id="cb-visor">
-                      <rect x="50" y="86" width="100" height="64" rx="22" />
-                    </clipPath>
-                    <filter
-                      id="cb-glow"
-                      x="-50%"
-                      y="-50%"
-                      width="200%"
-                      height="200%"
-                    >
-                      <feGaussianBlur stdDeviation="2.4" result="b" />
-                      <feMerge>
-                        <feMergeNode in="b" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
-                  <g class="wm-cursed-bot-tilt">
-                    <g class="wm-cursed-bot-head" transform="rotate(6 100 170)">
-                      <g class="wm-cursed-bot-antenna">
-                        <path
-                          class="wm-cursed-bot-stalk"
-                          d="M100 54 V27"
-                          fill="none"
-                          stroke="#1b1033"
-                          stroke-width="6.5"
-                          stroke-linecap="round"
+                        height="4"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <rect
+                          width="4"
+                          height="1.3"
+                          fill="#9cc8ff"
+                          opacity="0.1"
                         />
-                        <circle
-                          cx="100"
-                          cy="27"
-                          r="9"
-                          fill="#3aa7ff"
+                      </pattern>
+                      <clipPath id="cb-visor">
+                        <rect x="50" y="86" width="100" height="64" rx="22" />
+                      </clipPath>
+                      <filter
+                        id="cb-glow"
+                        x="-50%"
+                        y="-50%"
+                        width="200%"
+                        height="200%"
+                      >
+                        <feGaussianBlur stdDeviation="2.4" result="b" />
+                        <feMerge>
+                          <feMergeNode in="b" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <g class="wm-cursed-bot-tilt">
+                      <g class="wm-cursed-bot-head" transform="rotate(6 100 170)">
+                        <g class="wm-cursed-bot-antenna">
+                          <path
+                            class="wm-cursed-bot-stalk"
+                            d="M100 54 V27"
+                            fill="none"
+                            stroke="#1b1033"
+                            stroke-width="6.5"
+                            stroke-linecap="round"
+                          />
+                          <circle
+                            cx="100"
+                            cy="27"
+                            r="9"
+                            fill="#3aa7ff"
+                            stroke="#1b1033"
+                            stroke-width="4.5"
+                          />
+                        </g>
+                        <ellipse
+                          cx="35"
+                          cy="116"
+                          rx="11"
+                          ry="19"
+                          fill="#2a2634"
                           stroke="#1b1033"
                           stroke-width="4.5"
                         />
-                      </g>
-                      <ellipse
-                        cx="35"
-                        cy="116"
-                        rx="11"
-                        ry="19"
-                        fill="#2a2634"
-                        stroke="#1b1033"
-                        stroke-width="4.5"
-                      />
-                      <ellipse
-                        cx="165"
-                        cy="116"
-                        rx="11"
-                        ry="19"
-                        fill="#2a2634"
-                        stroke="#1b1033"
-                        stroke-width="4.5"
-                      />
-                      <path
-                        d="M32 107 V125 M168 107 V125"
-                        stroke="#3aa7ff"
-                        stroke-width="4"
-                        stroke-linecap="round"
-                      />
-                      <rect
-                        x="36"
-                        y="52"
-                        width="128"
-                        height="114"
-                        rx="40"
-                        fill="url(#cb-shell)"
-                        stroke="#1b1033"
-                        stroke-width="5"
-                      />
-                      <path
-                        d="M54 78 Q60 64 78 60"
-                        fill="none"
-                        stroke="#ffffff"
-                        stroke-width="5.5"
-                        stroke-linecap="round"
-                        opacity="0.9"
-                      />
-                      <g
-                        fill="#14121c"
-                        transform="translate(100 71) scale(0.56) translate(-100 -181.5)"
-                      >
-                        <path
-                          d="M88 165 h6 v4 h3.5 v-4 h5 v4 h3.5 v-4 h6 v9 h-24 z"
+                        <ellipse
+                          cx="165"
+                          cy="116"
+                          rx="11"
+                          ry="19"
+                          fill="#2a2634"
+                          stroke="#1b1033"
+                          stroke-width="4.5"
                         />
-                        <path d="M91 175 h18 l2.5 15 h-23 z" />
-                        <rect x="85" y="191" width="30" height="7" rx="2.5" />
-                      </g>
-                      <rect
-                        x="50"
-                        y="86"
-                        width="100"
-                        height="64"
-                        rx="22"
-                        fill="url(#cb-screen)"
-                        stroke="#1b1033"
-                        stroke-width="4"
-                      />
-                      <g clip-path="url(#cb-visor)">
+                        <path
+                          d="M32 107 V125 M168 107 V125"
+                          stroke="#3aa7ff"
+                          stroke-width="4"
+                          stroke-linecap="round"
+                        />
+                        <rect
+                          x="36"
+                          y="52"
+                          width="128"
+                          height="114"
+                          rx="40"
+                          fill="url(#cb-shell)"
+                          stroke="#1b1033"
+                          stroke-width="5"
+                        />
+                        <path
+                          d="M54 78 Q60 64 78 60"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-width="5.5"
+                          stroke-linecap="round"
+                          opacity="0.9"
+                        />
+                        <g
+                          fill="#14121c"
+                          transform="translate(100 71) scale(0.56) translate(-100 -181.5)"
+                        >
+                          <path
+                            d="M88 165 h6 v4 h3.5 v-4 h5 v4 h3.5 v-4 h6 v9 h-24 z"
+                          />
+                          <path d="M91 175 h18 l2.5 15 h-23 z" />
+                          <rect x="85" y="191" width="30" height="7" rx="2.5" />
+                        </g>
                         <rect
                           x="50"
                           y="86"
                           width="100"
                           height="64"
-                          fill="url(#cb-lines)"
+                          rx="22"
+                          fill="url(#cb-screen)"
+                          stroke="#1b1033"
+                          stroke-width="4"
                         />
-                        <path
-                          d="M58 86 L84 86 L66 150 L46 150 Z"
-                          fill="#ffffff"
-                          opacity="0.07"
-                        />
-                      </g>
-                      <rect
-                        x="54.5"
-                        y="90.5"
-                        width="91"
-                        height="55"
-                        rx="18"
-                        fill="none"
-                        stroke="#7fb6ff"
-                        stroke-width="1.5"
-                        opacity="0.28"
-                      />
-                      <g
-                        transform="translate(100 118) scale(0.84) translate(-100 -92)"
-                      >
-                        <g
-                          class="wm-cursed-bot-smug"
-                          fill="none"
-                          stroke="#ffffff"
-                          stroke-width="9"
-                          stroke-linecap="round"
-                          filter="url(#cb-glow)"
-                        >
-                          <path d="M62 102 Q74 82 86 102" />
-                          <path d="M114 102 Q126 82 138 102" />
+                        <g clip-path="url(#cb-visor)">
+                          <rect
+                            x="50"
+                            y="86"
+                            width="100"
+                            height="64"
+                            fill="url(#cb-lines)"
+                          />
+                          <path
+                            d="M58 86 L84 86 L66 150 L46 150 Z"
+                            fill="#ffffff"
+                            opacity="0.07"
+                          />
                         </g>
+                        <rect
+                          x="54.5"
+                          y="90.5"
+                          width="91"
+                          height="55"
+                          rx="18"
+                          fill="none"
+                          stroke="#7fb6ff"
+                          stroke-width="1.5"
+                          opacity="0.28"
+                        />
                         <g
-                          class="wm-cursed-bot-look"
-                          fill="#ffffff"
-                          filter="url(#cb-glow)"
+                          transform="translate(100 118) scale(0.84) translate(-100 -92)"
                         >
-                          <rect x="63" y="82" width="20" height="24" rx="9" />
-                          <rect x="117" y="82" width="20" height="24" rx="9" />
+                          <g
+                            class="wm-cursed-bot-smug"
+                            fill="none"
+                            stroke="#ffffff"
+                            stroke-width="9"
+                            stroke-linecap="round"
+                            filter="url(#cb-glow)"
+                          >
+                            <path d="M62 102 Q74 82 86 102" />
+                            <path d="M114 102 Q126 82 138 102" />
+                          </g>
+                          <g
+                            class="wm-cursed-bot-look"
+                            fill="#ffffff"
+                            filter="url(#cb-glow)"
+                          >
+                            <rect x="63" y="82" width="20" height="24" rx="9" />
+                            <rect x="117" y="82" width="20" height="24" rx="9" />
+                          </g>
                         </g>
                       </g>
                     </g>
-                  </g>
-                </svg>
-                <span class="wm-cursed-stack" aria-hidden="true">
-                  <span class="wm-cursed-word" data-text="CURSED">CURSED</span
-                  ><span class="wm-cursed-chess">CHESS</span>
+                  </svg>
+                  <span class="wm-cursed-stack" aria-hidden="true">
+                    <span class="wm-cursed-word" data-text="CURSED">CURSED</span
+                    ><span class="wm-cursed-chess">CHESS</span>
+                  </span>
                 </span>
-              </span>
-            </a>
-            <div class="project-body">
-              <h3 class="project-title game-name">Cursed Chess</h3>
+              </h3>
               <p
                 class="project-description"
                 data-i18n="project-cursedchess-desc"
@@ -1120,62 +1107,6 @@
             </div>
           </article>
 
-          <article class="project-card game-card">
-            <a
-              class="game-tile tile-sub"
-              href="https://joshuaswanson.github.io/submania/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Submania"
-            >
-              <img
-                class="game-art"
-                src="assets/submania.webp"
-                alt=""
-                width="840"
-                height="199"
-              />
-            </a>
-            <div class="project-body">
-              <h3 class="project-title game-name">Submania</h3>
-              <p class="project-description" data-i18n="project-submania-desc">
-                A cartoony underwater submarine shooter. Dive in if you dare!
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://joshuaswanson.github.io/submania/"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    ></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                  <span data-i18n="play-now">Play now</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section projects" id="projects">
-        <h2 class="section-heading" data-i18n="projects-heading">Projects</h2>
-        <p data-i18n="projects-intro">Small tools and side projects.</p>
-
-        <div class="project-grid">
           <article class="project-card">
             <div class="project-body">
               <h3
@@ -1402,6 +1333,51 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                   Live
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title wm-game" aria-label="Sailboat Simulator">
+                <svg
+                  class="wm-sail"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 -77 521 132"
+                  aria-hidden="true"
+                >
+                  <path fill="currentColor" d="M50.4 -45.7Q49.4 -49.4 47.2 -52.6Q44.9 -55.8 42.0 -58.2Q39.0 -60.6 35.5 -62.0Q32.0 -63.4 28.4 -63.4Q23.9 -63.4 20.8 -61.1Q17.6 -58.7 17.6 -54.0Q17.6 -50.4 20.5 -47.9Q23.3 -45.4 27.6 -43.4Q31.9 -41.3 36.9 -39.2Q41.8 -37.1 46.1 -34.2Q50.4 -31.2 53.2 -27.1Q56.1 -23.0 56.1 -16.9Q56.1 -12.6 54.4 -9.1Q52.7 -5.6 49.6 -3.2Q46.5 -0.7 42.1 0.6Q37.7 2.0 32.3 2.0Q29.8 2.0 27.3 1.6Q24.8 1.1 22.4 0.6Q19.9 0.0 17.4 -0.5Q14.9 -0.9 12.4 -0.9Q12.0 -0.9 11.4 -0.8Q10.7 -0.6 10.0 -0.4Q9.2 -0.2 8.5 0.0Q7.8 0.2 7.4 0.4Q6.6 -5.2 5.7 -10.9Q4.8 -16.6 3.4 -22.4H5.6Q6.7 -18.7 9.2 -15.1Q11.7 -11.5 15.1 -8.7Q18.4 -5.8 22.3 -4.1Q26.2 -2.4 30.0 -2.4Q33.3 -2.4 36.0 -2.9Q38.7 -3.4 40.7 -4.6Q42.6 -5.7 43.7 -7.7Q44.7 -9.6 44.7 -12.6Q44.7 -16.7 41.8 -19.5Q38.9 -22.2 34.6 -24.5Q30.2 -26.7 25.2 -28.8Q20.1 -30.9 15.8 -33.6Q11.4 -36.3 8.5 -40.0Q5.6 -43.7 5.6 -49.1Q5.6 -58.5 11.3 -62.8Q17.0 -67.0 28.6 -67.0Q31.6 -67.0 34.4 -66.6Q37.2 -66.1 39.7 -65.5Q42.2 -64.9 44.4 -64.5Q46.6 -64.0 48.5 -64.0H52.1Q52.0 -62.3 51.9 -60.8Q51.8 -59.3 51.8 -57.7Q51.8 -54.8 52.1 -51.7Q52.3 -48.6 52.5 -45.7ZM100.0 -31.8 91.8 -55.2H91.6L82.9 -31.8ZM58.7 -2.0Q61.5 -2.3 63.4 -3.2Q65.2 -4.0 66.5 -5.4Q67.7 -6.8 68.7 -8.7Q69.6 -10.5 70.6 -12.9L90.2 -58.6L88.4 -63.4Q91.6 -64.0 94.7 -64.8Q97.8 -65.7 100.7 -67.0L122.4 -8.1Q123.6 -4.9 126.6 -3.5Q129.6 -2.0 132.7 -2.0V0.4Q130.8 0.3 128.4 0.2Q126.0 0.1 123.6 0.1Q121.2 0.0 118.8 0.0Q116.5 0.0 114.6 0.0Q110.4 0.0 106.2 0.1Q102.1 0.2 97.9 0.4V-2.0Q103.1 -2.4 105.6 -3.7Q108.1 -5.0 108.1 -7.6Q108.1 -8.5 107.8 -9.9Q107.4 -11.3 106.9 -12.8Q106.3 -14.2 105.8 -15.7Q105.2 -17.1 104.8 -18.1L101.4 -28.0H81.5L76.4 -13.9Q75.9 -12.5 75.3 -11.2Q74.8 -9.9 74.8 -7.9Q74.8 -6.7 75.7 -5.7Q76.5 -4.7 77.8 -4.0Q79.2 -3.2 80.8 -2.7Q82.3 -2.2 83.6 -2.0V0.4Q80.4 0.2 77.2 0.1Q73.9 0.0 70.7 0.0Q67.7 0.0 64.7 0.1Q61.7 0.2 58.7 0.4ZM134.0 -65.6Q138.6 -65.4 143.1 -65.2Q147.6 -65.0 152.2 -65.0Q156.6 -65.0 160.8 -65.2Q165.1 -65.4 169.5 -65.6V-63.2Q166.1 -63.1 163.8 -62.5Q161.6 -61.8 160.3 -60.6Q159.1 -59.3 158.6 -57.2Q158.1 -55.2 158.1 -52.2V-9.8Q158.1 -5.9 160.6 -4.1Q163.1 -2.3 169.2 -2.0L169.0 0.4Q164.6 0.2 160.3 0.1Q156.0 0.0 151.6 0.0Q147.1 0.0 142.6 0.1Q138.1 0.2 133.6 0.4V-2.0Q139.7 -2.3 142.2 -4.1Q144.7 -5.9 144.7 -9.8V-52.2Q144.7 -58.1 142.4 -60.5Q140.2 -63.0 134.0 -63.2ZM184.9 -53.5Q184.9 -56.3 184.1 -58.0Q183.4 -59.7 182.0 -60.8Q180.7 -61.8 178.8 -62.4Q176.9 -62.9 174.5 -63.2V-65.6Q183.5 -65.0 192.6 -65.0Q201.8 -65.0 211.1 -65.6V-63.2Q208.8 -62.9 206.5 -62.4Q204.2 -61.8 202.4 -60.8Q200.6 -59.7 199.4 -58.0Q198.3 -56.3 198.3 -53.5V-4.1Q199.7 -3.7 202.2 -3.6Q204.7 -3.4 207.6 -3.4Q213.2 -3.4 217.4 -4.5Q221.6 -5.6 225.0 -8.0Q228.4 -10.3 231.1 -13.9Q233.8 -17.4 236.3 -22.2L238.8 -21.1Q236.2 -15.9 234.2 -10.6Q232.3 -5.2 230.9 0.4Q224.0 0.2 217.1 0.1Q210.1 0.0 203.2 0.0Q196.0 0.0 188.8 0.1Q181.5 0.2 174.3 0.4V-2.0Q176.3 -2.0 178.2 -2.2Q180.1 -2.4 181.6 -3.2Q183.1 -3.9 184.0 -5.3Q184.9 -6.7 184.9 -9.1ZM240.8 -2.0Q244.4 -2.3 246.5 -2.9Q248.6 -3.5 249.6 -4.8Q250.7 -6.1 251.0 -8.2Q251.3 -10.4 251.3 -13.8V-51.0Q251.3 -53.6 250.8 -55.8Q250.4 -57.9 249.2 -59.5Q248.1 -61.0 246.0 -61.9Q244.0 -62.7 240.8 -62.8V-65.0Q250.0 -65.0 259.3 -65.3Q268.6 -65.6 278.0 -65.6Q282.0 -65.6 285.9 -64.5Q289.9 -63.3 293.1 -61.0Q296.3 -58.7 298.3 -55.3Q300.3 -51.9 300.3 -47.4Q300.3 -42.6 297.2 -39.1Q294.1 -35.6 289.8 -34.1V-33.9Q292.8 -33.3 295.6 -31.8Q298.5 -30.2 300.7 -28.0Q302.9 -25.7 304.2 -22.9Q305.5 -20.0 305.5 -16.7Q305.5 -11.7 303.6 -8.3Q301.8 -4.9 298.5 -2.9Q295.2 -0.8 290.8 0.1Q286.3 1.0 281.1 1.0Q277.9 1.0 272.1 0.5Q266.4 0.0 256.9 0.0Q253.8 0.0 251.4 0.1Q249.1 0.1 247.2 0.2Q245.4 0.2 243.8 0.2Q242.3 0.3 240.8 0.4ZM264.7 -5.1Q267.1 -4.0 269.6 -3.5Q272.1 -3.0 274.7 -3.0Q281.7 -3.0 286.1 -6.8Q290.5 -10.5 290.5 -17.7Q290.5 -21.7 288.5 -25.4Q286.6 -29.0 283.6 -31.5Q279.2 -30.4 275.1 -30.4Q271.6 -30.4 269.1 -30.8Q266.7 -31.1 264.7 -31.9ZM264.7 -35.4Q266.4 -34.8 268.3 -34.4Q270.3 -34.0 272.7 -34.0Q275.8 -34.0 278.2 -35.0Q280.7 -36.1 282.4 -38.0Q284.1 -39.8 285.0 -42.3Q285.9 -44.8 285.9 -47.6Q285.9 -54.8 281.9 -58.2Q277.9 -61.6 271.0 -61.6Q269.4 -61.6 267.9 -61.5Q266.4 -61.4 264.7 -61.3ZM432.2 -31.8 424.0 -55.2H423.8L415.1 -31.8ZM390.9 -2.0Q393.7 -2.3 395.5 -3.2Q397.4 -4.0 398.6 -5.4Q399.9 -6.8 400.8 -8.7Q401.8 -10.5 402.8 -12.9L422.4 -58.6L420.6 -63.4Q423.8 -64.0 426.9 -64.8Q430.0 -65.7 432.9 -67.0L454.6 -8.1Q455.8 -4.9 458.8 -3.5Q461.8 -2.0 464.9 -2.0V0.4Q463.0 0.3 460.6 0.2Q458.2 0.1 455.8 0.1Q453.4 0.0 451.0 0.0Q448.7 0.0 446.8 0.0Q442.6 0.0 438.4 0.1Q434.3 0.2 430.1 0.4V-2.0Q435.3 -2.4 437.8 -3.7Q440.3 -5.0 440.3 -7.6Q440.3 -8.5 439.9 -9.9Q439.6 -11.3 439.0 -12.8Q438.5 -14.2 437.9 -15.7Q437.4 -17.1 437.0 -18.1L433.6 -28.0H413.7L408.6 -13.9Q408.1 -12.5 407.5 -11.2Q407.0 -9.9 407.0 -7.9Q407.0 -6.7 407.8 -5.7Q408.7 -4.7 410.0 -4.0Q411.4 -3.2 412.9 -2.7Q414.5 -2.2 415.8 -2.0V0.4Q412.6 0.2 409.3 0.1Q406.1 0.0 402.9 0.0Q399.9 0.0 396.9 0.1Q393.9 0.2 390.9 0.4ZM516.9 -44.7Q515.8 -50.3 513.9 -53.6Q512.1 -56.8 509.4 -58.5Q506.7 -60.2 503.2 -60.7Q499.7 -61.2 495.2 -61.2V-13.4Q495.2 -10.0 495.5 -7.8Q495.8 -5.7 496.9 -4.4Q498.0 -3.1 500.2 -2.5Q502.4 -1.9 506.2 -1.6V0.4Q502.0 0.2 497.7 0.1Q493.5 0.0 489.2 0.0Q484.6 0.0 480.1 0.1Q475.6 0.2 470.8 0.4V-1.6Q474.6 -1.9 476.8 -2.5Q479.0 -3.1 480.1 -4.4Q481.2 -5.7 481.5 -7.8Q481.8 -10.0 481.8 -13.4V-61.2Q477.3 -61.2 473.8 -60.7Q470.3 -60.2 467.6 -58.5Q464.9 -56.8 463.0 -53.6Q461.2 -50.3 460.1 -44.7H457.5Q457.7 -46.6 457.8 -48.5Q458.0 -50.5 458.1 -52.9Q458.3 -55.3 458.4 -58.4Q458.5 -61.5 458.5 -65.6Q466.0 -65.4 473.3 -65.2Q480.6 -65.0 488.0 -65.0Q495.5 -65.0 503.0 -65.2Q510.5 -65.4 518.1 -65.6Q518.1 -61.5 518.2 -58.4Q518.3 -55.3 518.4 -52.9Q518.6 -50.5 518.7 -48.5Q518.9 -46.6 519.1 -44.7Z" />
+                  <path fill="#ff7f63" d="M24.1 32.4Q23.6 30.7 22.6 29.3Q21.7 27.9 20.4 26.9Q19.1 25.8 17.5 25.2Q16.0 24.6 14.4 24.6Q12.4 24.6 11.0 25.6Q9.6 26.7 9.6 28.7Q9.6 30.3 10.9 31.4Q12.2 32.5 14.0 33.4Q15.9 34.3 18.1 35.2Q20.3 36.2 22.2 37.5Q24.1 38.8 25.3 40.6Q26.6 42.4 26.6 45.0Q26.6 46.9 25.8 48.5Q25.1 50.0 23.7 51.1Q22.4 52.2 20.4 52.8Q18.5 53.4 16.1 53.4Q15.0 53.4 13.9 53.2Q12.8 53.0 11.7 52.7Q10.7 52.5 9.6 52.3Q8.5 52.1 7.4 52.1Q7.2 52.1 6.9 52.2Q6.6 52.2 6.3 52.3Q6.0 52.4 5.6 52.5Q5.3 52.6 5.2 52.7Q4.8 50.2 4.4 47.7Q4.0 45.2 3.4 42.6H4.4Q4.9 44.3 6.0 45.8Q7.1 47.4 8.5 48.7Q10.0 49.9 11.7 50.7Q13.4 51.4 15.1 51.4Q16.6 51.4 17.7 51.2Q18.9 51.0 19.8 50.5Q20.6 50.0 21.1 49.1Q21.6 48.3 21.6 46.9Q21.6 45.1 20.3 43.9Q19.0 42.7 17.1 41.7Q15.2 40.7 13.0 39.8Q10.7 38.9 8.8 37.7Q6.9 36.5 5.6 34.9Q4.4 33.3 4.4 30.9Q4.4 26.7 6.9 24.9Q9.4 23.0 14.5 23.0Q15.8 23.0 17.0 23.2Q18.3 23.4 19.4 23.7Q20.5 23.9 21.4 24.1Q22.4 24.3 23.2 24.3H24.8Q24.8 25.1 24.7 25.7Q24.7 26.4 24.7 27.1Q24.7 28.4 24.8 29.7Q24.9 31.1 25.0 32.4ZM60.0 23.6Q62.0 23.7 64.0 23.8Q66.0 23.9 68.0 23.9Q70.0 23.9 71.8 23.8Q73.7 23.7 75.6 23.6V24.7Q74.1 24.7 73.1 25.0Q72.2 25.3 71.6 25.8Q71.1 26.4 70.8 27.3Q70.6 28.2 70.6 29.5V48.2Q70.6 49.9 71.7 50.7Q72.8 51.5 75.5 51.6L75.4 52.7Q73.5 52.6 71.6 52.5Q69.7 52.5 67.8 52.5Q65.8 52.5 63.8 52.5Q61.8 52.6 59.8 52.7V51.6Q62.5 51.5 63.6 50.7Q64.7 49.9 64.7 48.2V29.5Q64.7 26.9 63.7 25.8Q62.7 24.8 60.0 24.7ZM125.1 52.4Q124.5 49.9 123.4 47.0Q122.4 44.0 121.1 40.9Q119.8 37.8 118.4 34.6Q116.9 31.5 115.5 28.6H115.4Q115.2 30.5 114.9 32.2Q114.6 33.9 114.3 35.8Q114.0 37.7 113.8 39.9Q113.6 42.1 113.6 45.0Q113.6 46.5 113.7 47.7Q113.8 48.9 114.3 49.7Q114.8 50.5 115.8 51.0Q116.8 51.5 118.5 51.8V52.7Q117.0 52.6 115.6 52.5Q114.2 52.5 112.7 52.5Q111.2 52.5 109.6 52.5Q108.1 52.6 106.6 52.7V51.8Q107.9 51.6 108.8 51.2Q109.6 50.7 110.1 49.9Q110.6 49.1 110.9 48.1Q111.2 47.1 111.3 45.9Q112.1 41.3 112.6 36.6Q113.2 32.0 114.1 27.3Q113.3 26.2 112.1 25.5Q110.9 24.9 109.6 24.7V23.6Q111.4 23.7 113.3 23.8Q115.2 23.9 117.0 23.9Q118.6 23.9 120.2 23.8Q121.9 23.8 123.4 23.6V24.7Q122.4 24.8 121.6 25.2Q120.8 25.6 120.8 26.8Q120.8 27.3 121.5 28.8Q122.1 30.3 123.0 32.5Q124.0 34.7 125.2 37.3Q126.3 40.0 127.4 42.9Q127.7 42.4 128.3 41.1Q128.9 39.8 129.7 38.0Q130.4 36.3 131.2 34.4Q132.0 32.5 132.7 30.8Q133.3 29.1 133.7 27.9Q134.1 26.7 134.1 26.4Q134.1 26.0 133.7 25.7Q133.3 25.4 132.8 25.2Q132.2 25.0 131.7 24.8Q131.1 24.7 130.8 24.7V23.6Q132.5 23.7 134.2 23.8Q135.9 23.9 137.7 23.9Q141.6 23.9 145.4 23.6V24.7Q143.4 24.8 142.2 25.7Q141.0 26.6 141.0 28.9Q141.0 29.3 141.2 30.9Q141.4 32.5 141.8 34.6Q142.1 36.8 142.5 39.2Q142.9 41.6 143.3 43.6Q143.6 45.7 143.9 47.1Q144.2 48.5 144.3 48.7Q144.6 49.6 144.9 50.1Q145.3 50.6 145.7 51.0Q146.2 51.3 146.9 51.5Q147.6 51.6 148.4 51.8V52.7Q146.7 52.6 145.0 52.5Q143.3 52.5 141.7 52.5Q139.4 52.5 137.2 52.5Q135.0 52.6 132.7 52.7V51.9Q133.8 51.6 134.8 51.5Q135.8 51.3 136.6 50.9Q137.3 50.5 137.8 49.7Q138.3 49.0 138.3 47.6Q138.3 47.4 138.1 46.1Q137.9 44.8 137.6 42.9Q137.3 41.0 136.9 38.7Q136.6 36.4 136.2 34.4Q135.8 32.3 135.6 30.7Q135.3 29.0 135.1 28.4H135.0Q134.1 31.4 132.8 34.4Q131.6 37.3 130.3 40.3Q129.1 43.3 128.0 46.3Q126.9 49.3 126.3 52.4ZM178.9 23.6Q182.7 23.9 186.6 23.9Q190.5 23.9 194.4 23.6L194.3 24.7Q192.6 24.8 191.7 25.0Q190.7 25.3 190.3 25.8Q189.8 26.4 189.7 27.3Q189.6 28.3 189.6 29.8V44.4Q189.6 45.6 190.0 46.7Q190.5 47.9 191.5 48.8Q192.5 49.8 194.0 50.3Q195.6 50.9 197.8 50.9Q200.4 50.9 202.2 50.1Q203.9 49.3 204.9 48.1Q205.9 46.9 206.3 45.5Q206.7 44.1 206.7 42.9V32.1Q206.7 29.9 206.4 28.5Q206.2 27.0 205.7 26.2Q205.1 25.4 204.1 25.0Q203.1 24.7 201.6 24.7V23.6Q202.6 23.7 204.1 23.8Q205.7 23.9 207.3 23.9Q208.7 23.9 210.0 23.8Q211.4 23.7 212.7 23.6V24.7Q211.2 24.8 210.4 25.0Q209.6 25.3 209.2 25.8Q208.7 26.4 208.6 27.3Q208.5 28.3 208.5 29.8V41.8Q208.5 47.3 205.4 50.3Q202.3 53.4 196.7 53.4Q193.4 53.4 191.0 52.5Q188.5 51.7 187.0 50.4Q185.4 49.1 184.6 47.5Q183.8 45.8 183.8 44.2V29.8Q183.8 28.6 183.7 27.7Q183.6 26.8 183.1 26.1Q182.6 25.5 181.6 25.1Q180.6 24.8 178.9 24.7ZM249.3 28.9Q249.3 27.7 249.0 27.0Q248.7 26.2 248.1 25.8Q247.5 25.3 246.6 25.0Q245.8 24.8 244.8 24.7V23.6Q248.7 23.9 252.7 23.9Q256.8 23.9 260.9 23.6V24.7Q259.8 24.8 258.8 25.0Q257.8 25.3 257.0 25.8Q256.2 26.2 255.7 27.0Q255.2 27.7 255.2 28.9V50.7Q255.8 50.9 256.9 50.9Q258.0 51.0 259.3 51.0Q261.8 51.0 263.6 50.5Q265.5 50.0 267.0 49.0Q268.5 47.9 269.7 46.4Q270.8 44.8 271.9 42.7L273.0 43.2Q271.9 45.5 271.0 47.8Q270.2 50.2 269.6 52.7Q266.5 52.6 263.5 52.5Q260.4 52.5 257.4 52.5Q254.2 52.5 251.0 52.5Q247.8 52.6 244.7 52.7V51.6Q245.5 51.6 246.4 51.5Q247.2 51.4 247.9 51.1Q248.5 50.8 248.9 50.1Q249.3 49.5 249.3 48.5ZM320.3 38.5 316.7 28.2H316.6L312.8 38.5ZM302.2 51.6Q303.4 51.5 304.2 51.1Q305.0 50.7 305.6 50.1Q306.1 49.5 306.5 48.7Q307.0 47.9 307.4 46.8L316.0 26.7L315.2 24.6Q316.6 24.3 318.0 23.9Q319.4 23.6 320.6 23.0L330.2 48.9Q330.7 50.3 332.0 51.0Q333.4 51.6 334.7 51.6V52.7Q333.9 52.6 332.8 52.6Q331.8 52.5 330.7 52.5Q329.7 52.5 328.6 52.5Q327.6 52.5 326.8 52.5Q324.9 52.5 323.1 52.5Q321.3 52.6 319.4 52.7V51.6Q321.7 51.4 322.8 50.9Q323.9 50.3 323.9 49.1Q323.9 48.7 323.7 48.1Q323.6 47.5 323.3 46.9Q323.1 46.2 322.9 45.6Q322.6 45.0 322.4 44.5L320.9 40.2H312.2L309.9 46.4Q309.7 47.0 309.5 47.6Q309.2 48.1 309.2 49.0Q309.2 49.5 309.6 50.0Q310.0 50.4 310.6 50.7Q311.2 51.1 311.9 51.3Q312.5 51.5 313.1 51.6V52.7Q311.7 52.6 310.3 52.5Q308.8 52.5 307.4 52.5Q306.1 52.5 304.8 52.5Q303.5 52.6 302.2 52.7ZM387.7 32.8Q387.2 30.3 386.4 28.9Q385.6 27.5 384.4 26.7Q383.2 26.0 381.7 25.8Q380.2 25.6 378.2 25.6V46.6Q378.2 48.1 378.3 49.0Q378.4 50.0 378.9 50.5Q379.4 51.1 380.4 51.4Q381.3 51.6 383.0 51.8V52.7Q381.2 52.6 379.3 52.5Q377.4 52.5 375.5 52.5Q373.5 52.5 371.5 52.5Q369.5 52.6 367.4 52.7V51.8Q369.1 51.6 370.1 51.4Q371.0 51.1 371.5 50.5Q372.0 50.0 372.1 49.0Q372.3 48.1 372.3 46.6V25.6Q370.3 25.6 368.8 25.8Q367.2 26.0 366.0 26.7Q364.8 27.5 364.0 28.9Q363.2 30.3 362.7 32.8H361.6Q361.7 32.0 361.7 31.1Q361.8 30.3 361.9 29.2Q361.9 28.1 362.0 26.8Q362.0 25.4 362.0 23.6Q365.3 23.7 368.5 23.8Q371.7 23.9 375.0 23.9Q378.3 23.9 381.6 23.8Q384.9 23.7 388.2 23.6Q388.2 25.4 388.3 26.8Q388.3 28.1 388.4 29.2Q388.5 30.3 388.5 31.1Q388.6 32.0 388.7 32.8ZM438.3 23.0Q442.0 23.0 445.1 24.0Q448.2 25.1 450.4 27.0Q452.7 28.9 453.9 31.8Q455.2 34.6 455.2 38.2Q455.2 41.7 453.9 44.6Q452.7 47.4 450.4 49.4Q448.2 51.3 445.1 52.3Q442.0 53.4 438.3 53.4Q434.5 53.4 431.4 52.3Q428.3 51.3 426.1 49.4Q423.8 47.4 422.6 44.6Q421.4 41.7 421.4 38.2Q421.4 34.6 422.6 31.8Q423.8 28.9 426.1 27.0Q428.3 25.1 431.4 24.0Q434.5 23.0 438.3 23.0ZM438.3 24.6Q435.5 24.6 433.5 25.7Q431.5 26.8 430.2 28.7Q428.9 30.6 428.3 33.0Q427.7 35.5 427.7 38.2Q427.7 40.9 428.3 43.3Q428.9 45.8 430.2 47.7Q431.5 49.6 433.5 50.7Q435.5 51.8 438.3 51.8Q441.0 51.8 443.0 50.7Q445.0 49.6 446.3 47.7Q447.6 45.8 448.2 43.3Q448.8 40.9 448.8 38.2Q448.8 35.5 448.2 33.0Q447.6 30.6 446.3 28.7Q445.0 26.8 443.0 25.7Q441.0 24.6 438.3 24.6ZM488.2 23.7Q489.8 23.8 491.4 23.8Q492.9 23.9 494.9 23.9Q497.3 23.9 499.7 23.7Q502.0 23.6 504.6 23.6Q506.9 23.6 508.8 24.3Q510.6 24.9 511.9 26.1Q513.2 27.3 513.9 28.8Q514.5 30.3 514.5 32.2Q514.5 33.7 514.0 34.9Q513.5 36.0 512.6 36.9Q511.8 37.7 510.6 38.3Q509.4 38.9 508.0 39.2Q508.9 40.7 510.3 42.7Q511.6 44.8 513.3 46.7Q514.9 48.6 516.8 50.1Q518.7 51.5 520.7 51.9V52.7Q519.4 52.6 518.2 52.5Q517.0 52.5 515.7 52.5Q514.6 52.5 513.5 52.5Q512.4 52.6 511.3 52.7Q508.6 49.7 506.2 46.5Q503.8 43.3 501.9 39.8Q501.2 39.7 500.2 39.5Q499.3 39.3 498.8 39.0V46.6Q498.8 48.1 498.9 49.0Q499.0 49.9 499.5 50.5Q499.9 51.0 500.8 51.2Q501.7 51.5 503.2 51.6V52.7Q501.7 52.6 499.9 52.5Q498.0 52.5 496.1 52.5Q494.1 52.5 492.1 52.5Q490.2 52.6 488.2 52.7V51.6Q489.8 51.5 490.8 51.2Q491.7 51.0 492.2 50.5Q492.6 49.9 492.8 49.0Q492.9 48.1 492.9 46.6V29.9Q492.9 28.5 492.8 27.6Q492.6 26.7 492.2 26.1Q491.7 25.5 490.8 25.1Q489.8 24.8 488.2 24.7ZM498.8 37.3Q500.2 37.9 501.7 37.9Q504.6 37.9 506.4 36.3Q508.2 34.7 508.2 31.5Q508.2 30.2 507.8 29.1Q507.4 27.9 506.6 27.0Q505.8 26.2 504.7 25.7Q503.6 25.2 502.2 25.2Q501.3 25.2 500.5 25.3Q499.7 25.4 498.8 25.7Z" />
+                  <image href="assets/sailboat-ring.webp" x="306.7" y="-77.4" width="89.2" height="89.2" />
+                </svg>
+              </h3>
+              <p class="project-description" data-i18n="project-sailboat-desc">
+                Take the helm of a yacht in anything from a light breeze to a hurricane.
+              </p>
+              <div class="project-links">
+                <a
+                  href="https://joshuaswanson.github.io/sailboat-simulator/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    ></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span data-i18n="play-now">Play now</span>
                 </a>
               </div>
             </div>
@@ -1990,6 +1966,108 @@
               </div>
             </div>
           </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title wm-game" aria-label="Submania">
+                <img
+                  class="wm-sub"
+                  src="assets/submania.webp"
+                  alt=""
+                  width="840"
+                  height="199"
+                />
+              </h3>
+              <p class="project-description" data-i18n="project-submania-desc">
+                A cartoony underwater submarine shooter. Dive in if you dare!
+              </p>
+              <div class="project-links">
+                <a
+                  href="https://joshuaswanson.github.io/submania/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    ></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span data-i18n="play-now">Play now</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <h3
+                class="project-title wm-sg"
+                aria-label="Ultimate Guide to Swiss German for English Speakers"
+              >
+                <svg
+                  class="wm-sg-flag"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 32 32"
+                  aria-hidden="true"
+                >
+                  <rect width="32" height="32" fill="#da291c"></rect>
+                  <rect x="13" y="6" width="6" height="20" fill="#fff"></rect>
+                  <rect x="6" y="13" width="20" height="6" fill="#fff"></rect>
+                </svg>
+                <span class="wm-sg-title"
+                  >The Ultimate Guide to<br />Swiss German for<br />English
+                  Speakers</span
+                >
+              </h3>
+              <p
+                class="project-description"
+                data-i18n="project-swissgerman-desc"
+              >
+                A practical guide to the Zurich dialect of Swiss German for
+                English speakers, written from my own notes as a Master's
+                student in Zürich.
+              </p>
+              <div class="project-links">
+                <a
+                  href="https://joshuaswanson.github.io/swiss-german/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    ></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  Live
+                </a>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card">
             <div class="project-body">
               <h3 class="project-title wm-ytz-title" aria-label="YT Zero">
@@ -2213,76 +2291,6 @@
                     ></path></svg
                   >GitHub</a
                 >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section surviving" id="surviving">
-        <h2 class="section-heading" data-i18n="surviving-heading">
-          Surviving Switzerland
-        </h2>
-        <p data-i18n="surviving-intro">
-          Things I built while figuring out Zürich.
-        </p>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-body">
-              <h3
-                class="project-title wm-sg"
-                aria-label="Ultimate Guide to Swiss German for English Speakers"
-              >
-                <svg
-                  class="wm-sg-flag"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 32 32"
-                  aria-hidden="true"
-                >
-                  <rect width="32" height="32" fill="#da291c"></rect>
-                  <rect x="13" y="6" width="6" height="20" fill="#fff"></rect>
-                  <rect x="6" y="13" width="20" height="6" fill="#fff"></rect>
-                </svg>
-                <span class="wm-sg-title"
-                  >The Ultimate Guide to<br />Swiss German for<br />English
-                  Speakers</span
-                >
-              </h3>
-              <p
-                class="project-description"
-                data-i18n="project-swissgerman-desc"
-              >
-                A practical guide to the Zurich dialect of Swiss German for
-                English speakers, written from my own notes as a Master's
-                student in Zürich.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://joshuaswanson.github.io/swiss-german/"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    ></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                  Live
-                </a>
               </div>
             </div>
           </article>

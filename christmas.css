@@ -236,8 +236,7 @@ html[data-season="christmas"] .section::before {
   filter: var(--cane-shadow);
 }
 
-html[data-season="christmas"] .publication::before,
-html[data-season="christmas"] .game-card::before {
+html[data-season="christmas"] .publication::before {
   content: "";
   position: absolute;
   box-sizing: border-box;
@@ -276,31 +275,6 @@ html[data-season="christmas"] .publication::before {
   width: 82px;
 }
 
-html[data-season="christmas"] .game-card {
-  position: relative;
-}
-
-html[data-season="christmas"] .game-card::before {
-  z-index: 1;
-  left: 4px;
-  top: calc(var(--pad-top) - 10px);
-  width: calc(min(100%, 20rem) - 8px);
-}
-
-html[data-season="christmas"] .game-card {
-  --pad-top: 1.5rem;
-}
-
-html[data-season="christmas"] .project-grid > .game-card:nth-child(-n + 3) {
-  --pad-top: 0rem;
-}
-
-@media (max-width: 56rem) {
-  html[data-season="christmas"] .project-grid > .game-card:nth-child(3) {
-    --pad-top: 1.5rem;
-  }
-}
-
 @media (max-width: 40rem) {
   html[data-season="christmas"] .masthead-inner {
     padding-top: 5rem;
@@ -316,10 +290,6 @@ html[data-season="christmas"] .project-grid > .game-card:nth-child(-n + 3) {
   html[data-season="christmas"] .portrait,
   .xmas-hat {
     margin: 0 0 2.5rem 1.25rem;
-  }
-
-  html[data-season="christmas"] .project-grid > .game-card:nth-child(2) {
-    --pad-top: 1.5rem;
   }
 }
 

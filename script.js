@@ -14,13 +14,7 @@ const translations = {
     "about-heading": "Über mich",
     tagline: "Forscher i KI-Sicherheit und Privatsphäri",
     "pub-heading": "Publikatione",
-    "projects-heading": "Projäkt",
-    "games-heading": "Spiel",
-    "games-intro": "Browser-Spiel woni zum Spass boue ha.",
-    "projects-intro": "Chliini Tools und Näbeprojekt.",
-    "surviving-heading": "Überläbe i de Schwiiz",
-    "surviving-intro":
-      "Sache, woni boue ha, während ich mich z'Züri zrächtgfunde ha.",
+    "projects-heading": "Näbeprojekt",
     "contact-heading": "Kontakt",
     "contact-standing":
       'Ich echo d\'<a href="https://www.kalzumeus.com/standing-invitation/" target="_blank" rel="noopener">Standing Invitation</a>:',
@@ -34,6 +28,8 @@ const translations = {
     "project-cursedchess-desc": "So häsch du no nie Schach gspiilt.",
     "project-submania-desc":
       "En cartoonhafte U-Boot-Shooter under Wasser. Tauch ab, wenn du di trausch!",
+    "project-sailboat-desc":
+      "Stüür e Yacht dur alles vo liechter Brise bis zum Orkan.",
     "project-ios-desc":
       "Live Prozess-Monitor für es per USB aagschlossnigs iPhone oder iPad. Wie de macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":
@@ -64,18 +60,14 @@ const translations = {
     "deanon-coverage": "Bekannt aus:",
     "deanon-highlighted": "Hervorgehoben von:",
     "deanon-discussed": "Diskutiert auf:",
-    "projects-heading": "Projekte",
-    "games-heading": "Spiele",
-    "games-intro": "Browser-Spiele, die ich zum Spass gebaut habe.",
-    "projects-intro": "Kleine Tools und Nebenprojekte.",
-    "surviving-heading": "Überleben in der Schweiz",
-    "surviving-intro":
-      "Dinge, die ich gebaut habe, während ich mich in Zürich zurechtgefunden habe.",
+    "projects-heading": "Nebenprojekte",
     "project-battleship-desc":
       "Süsse Boote. Grosse Kanonen. Wähl zwei Aufsätze und rase ins Ziel!",
     "project-cursedchess-desc": "So hast du Schach noch nie gespielt.",
     "project-submania-desc":
       "Ein cartoonhafter U-Boot-Shooter unter Wasser. Tauch ein, wenn du dich traust!",
+    "project-sailboat-desc":
+      "Steuere eine Yacht durch alles von leichter Brise bis zum Orkan.",
     "project-ios-desc":
       "Live-Prozessmonitor für ein per USB angeschlossenes iPhone oder iPad. Wie der macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":

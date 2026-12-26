@@ -26,18 +26,15 @@ Paper: https://arxiv.org/abs/2510.21842
 - Google Scholar: https://scholar.google.com/citations?user=jiecQyEAAAAJ
 - LinkedIn: https://www.linkedin.com/in/joshuaswanson1/
 
-## Games
+## Side Projects
 - Battleship Bonanza: cute boats, big guns, two attachments, race to the finish. https://joshuaswanson.github.io/battleship-bonanza/
 - Cursed Chess: what if the first rogue AI was a chess bot? https://joshuaswanson.github.io/cursed-chess/
-- Submania: dive a submarine into the trench and bolt on more guns. https://joshuaswanson.github.io/submania/
-
-## Projects
 - iOS Activity Monitor: live process monitor for a USB-tethered iPhone or iPad. https://github.com/joshuaswanson/ios-activity-monitor
 - LaTeX PDF Translator: translate non-English LaTeX-typeset PDFs to English while preserving mathematical notation. https://joshuaswanson.github.io/latex-pdf-translator/
+- Sailboat Simulator: take the helm of a sailing yacht in anything from a light breeze to a hurricane. https://joshuaswanson.github.io/sailboat-simulator/
 - Slides to Video: turn a slide deck into a narrated video with AI voice cloning. https://github.com/joshuaswanson/slides-to-video
-- YT Zero: native Mac app for YouTube with zero ads, zero Shorts, and zero lag. https://github.com/joshuaswanson/yt-zero
 - SSH GUI: Finder-style desktop GUI for SSH servers, with a column browser, integrated terminal, and drag-and-drop file transfer. https://github.com/joshuaswanson/ssh-gui
-
-## Surviving Switzerland
+- Submania: dive a submarine into the trench and bolt on more guns. https://joshuaswanson.github.io/submania/
 - The Ultimate Guide to Swiss German for English Speakers: a practical guide to the Zurich dialect. https://joshuaswanson.github.io/swiss-german/
+- YT Zero: native Mac app for YouTube with zero ads, zero Shorts, and zero lag. https://github.com/joshuaswanson/yt-zero
 - Zurich Housing Tool: Mac app that scrapes the major Swiss housing platforms, filters and maps the results, and writes an application message for each listing. https://github.com/joshuaswanson/zurich-housing-tool

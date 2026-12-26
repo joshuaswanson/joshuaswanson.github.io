@@ -621,120 +621,40 @@ html[data-theme="dark"] .masthead-boat {
   margin-bottom: 0.6rem;
 }
 
-/* Games sit on a tile: the wordmark on a colour taken from its own art, with
-   the name and the line about it in plain text underneath. The mark is sized
-   in container units so a drawn one scales with the tile like an image does. */
+/* A game's own logo, drawn as it is on the game's title screen. */
 
-.game-tile {
-  container-type: inline-size;
-  color: inherit;
-  text-decoration: none;
-  /* The mark on a tile stands in for a logo, so dragging across one
-     highlights nothing. The name under the tile still selects. */
-  -webkit-user-select: none;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 3;
-  max-width: 20rem;
-  padding: 8%;
-  background: var(--tile);
-  overflow: hidden;
+.wm-game > * {
+  max-width: 100%;
 }
 
-.game-art {
-  width: 100%;
-  height: auto;
+/* The burst stops short of its frame, so the frame hangs out to the left and
+   the burst itself starts on the card's edge. */
+.wm-game .wm-bb {
+  width: 13rem;
+  margin-left: -1.5rem;
 }
 
-/* The bay its own title screen races across, straight down on the water from
-   17 units up. The water, and the wake churned up by one boat that ran past
-   just off the right edge, are drawn by the game's own shaders. The title
-   screen's own vignette goes over it. */
-.tile-bb {
-  padding: 4%;
-  --tile:
-    radial-gradient(
-      ellipse at 50% 40%,
-      transparent 30%,
-      rgba(14, 42, 71, 0.55) 100%
-    ),
-    linear-gradient(transparent 60%, rgba(14, 42, 71, 0.45)),
-    url("assets/bb-sea.webp") center / cover no-repeat;
-}
-
-/* Its main menu itself: pink light from the top, teal from the lower left and
-   purple from the lower right, a vignette, and the board under all of it. The
-   board squares are sized against the tile so eight of them fit across. */
-.tile-cursed {
-  --tile:
-    radial-gradient(60% 46% at 50% 0%, rgb(255 79 163 / 0.34), transparent 72%),
-    radial-gradient(
-      46% 40% at 0% 100%,
-      rgb(62 230 176 / 0.16),
-      transparent 70%
-    ),
-    radial-gradient(
-      50% 44% at 100% 92%,
-      rgb(107 47 214 / 0.4),
-      transparent 70%
-    ),
-    radial-gradient(90% 80% at 50% 30%, transparent 30%, #0b0a26 100%),
-    conic-gradient(
-        rgb(255 255 255 / 0.1) 0 25%,
-        transparent 0 50%,
-        rgb(255 255 255 / 0.1) 0 75%,
-        transparent 0
-      )
-      0 0 / 25% 25%,
-    linear-gradient(180deg, #1c1250, #0b0a26);
-}
-
-/* A reef the game's own submarine cruises through, cropped to the tile from a
-   wider painting so the sub sits in the lower half. The wordmark rides above
-   it, and a vignette deepens the corners. */
-.tile-sub {
-  padding: 4%;
-  --tile:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(4, 18, 31, 0) 40%,
-      rgba(4, 18, 31, 0.5) 100%
-    ),
-    url("assets/submania-scene.webp") center / cover no-repeat;
-}
-
-.tile-sub .game-art {
-  align-self: start;
-  margin-top: 8%;
-}
-
-.game-card .project-body {
-  grid-template-rows: auto auto 1fr;
-  padding-top: 1rem;
-}
-
-.game-name {
-  align-self: start;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.game-tile .wm-cursed {
+.wm-game .wm-cursed {
+  align-items: flex-start;
   margin-bottom: 0;
 }
 
-.game-tile .wm-cursed-stack {
-  font-size: 20cqw;
+.wm-sub {
+  display: block;
+  width: 15rem;
+  height: auto;
 }
 
-.game-tile .wm-cursed-bot {
-  width: 40cqw;
-  height: 40cqw;
-  margin-bottom: -12cqw;
-  translate: 0 -2px;
+/* The simulator sets its name in white over the sea. On a page it takes the
+   sea's own colour, and on a dark page it goes back to white. */
+.wm-sail {
+  display: block;
+  width: 14rem;
+  color: #0b3a49;
+}
+
+html[data-theme="dark"] .wm-sail {
+  color: #ffffff;
 }
 
 /* Project wordmarks, reproduced from each project's own site */
