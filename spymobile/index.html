@@ -66,19 +66,20 @@ canvas{touch-action:none}
  .driving nav button[aria-pressed=true]{background:#0b4352ed}
  .driving nav button:disabled{opacity:.58}
  .driving #pad{display:flex;align-items:end;justify-content:space-between;position:absolute;left:var(--left);right:var(--right);bottom:var(--bottom)}
- #pad div{display:flex;gap:7px;position:relative}
- #pad button{width:clamp(54px,16vw,74px);height:clamp(54px,16vw,74px);border-radius:50%;background:#061628b8;border:1px solid #defaff88;box-shadow:0 3px 14px #0003,inset 0 0 14px #91eaff12;color:white;transition:background .09s,color .09s}
- #pad svg{pointer-events:none;width:29px;height:29px;stroke-width:2.4}
- #pad button[data-key=w]{border-color:var(--ice);color:var(--ice)}
+ #stick{--size:clamp(124px,36vw,148px);width:var(--size);height:var(--size);position:relative;display:grid;place-items:center;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#06162833 30%,#061628a8);border:1px solid #defaff66;box-shadow:0 3px 18px #0003,inset 0 0 22px #91eaff1c;transition:border-color .15s}
+ #stick:before{content:"";position:absolute;inset:-16px;border-radius:50%}
+ #knob{width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f2feff,#a9dbe6 55%,#6fa9ba);box-shadow:0 5px 14px #00142a80,inset 0 0 0 1px #ffffff80;opacity:.82;transition:transform .16s ease-out,opacity .15s}
+ #stick.held{border-color:var(--ice)}
+ #stick.held #knob{opacity:1;transition:opacity .15s}
+ #actions,#lift{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+ #pad button{width:62px;height:62px;border-radius:50%;background:#061628b8;border:1px solid #defaff88;box-shadow:0 3px 14px #0003,inset 0 0 14px #91eaff12;color:white;transition:background .09s,color .09s}
+ #pad svg{pointer-events:none;width:26px;height:26px;stroke-width:2.4}
  #pad button.held,#pad button[aria-pressed=true]{color:#052832;background:var(--ice);border-color:white}
- #pad #drift{position:absolute;bottom:calc(100% + 8px);left:0;border-radius:15px;height:44px;width:78px;font:bold 10px Arial;letter-spacing:1.6px}
- #lift{position:absolute;bottom:calc(100% + 8px);right:0;display:flex;gap:7px}
- #pad #lift button{height:44px;border-radius:15px}
- #pad #lift svg{width:23px;height:23px}
+ #pad #drift{width:84px;height:62px;border-radius:31px;font:bold 11px Arial;letter-spacing:1.6px}
  #drift[hidden],#lift[hidden]{display:none}
 }
 @media(max-width:699px),(any-pointer:coarse) and (orientation:portrait){
- body{--pad-clearance:135}
+ body{--pad-clearance:235}
  .driving #pad{bottom:calc(var(--bottom) + 65px)}
  .driving nav{width:calc(100% - 16px)}
 }
@@ -91,7 +92,7 @@ canvas{touch-action:none}
  nav svg{height:24px}
 }
 @media(orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:760px){
- body{--pad-clearance:88}
+ body{--pad-clearance:170}
  .driving #pad{bottom:var(--bottom)}
  .driving nav{width:min(480px,calc(100% - 340px - 2 * max(var(--left),var(--right))))}
  .driving nav button{height:48px;font-size:0;padding:2px}
@@ -102,7 +103,7 @@ canvas{touch-action:none}
  .driving #wordmark,.driving #drive span{display:none}
  .driving #drive{width:44px}
  .driving .brand{padding:5px}
- #pad button{width:55px;height:55px}
+ #stick{--size:124px}
 }
 
 #loading{display:none}
@@ -123,19 +124,14 @@ canvas{touch-action:none}
 <nav aria-label="Vehicle modes"></nav>
 <footer><span class="keys">WASD to drive　·　Space to fire</span></footer>
 <div id="pad" role="group" aria-label="Driving controls">
- <div>
-  <button id="drift" aria-pressed="false">DRIFT</button>
-  <button data-key="a" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button data-key="d" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
- </div>
- <div>
+ <div id="stick" role="group" aria-label="Steer and accelerate"><i id="knob"></i></div>
+ <div id="actions">
   <span id="lift" hidden>
-   <button data-key="q" aria-label="Descend"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></button>
    <button data-key="e" aria-label="Climb"><svg viewBox="0 0 24 24"><path d="M12 21V8M6 13l6-6 6 6M5 3h14"/></svg></button>
+   <button data-key="q" aria-label="Descend"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></button>
   </span>
-  <button data-key="s" aria-label="Slow down or reverse"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
-  <button data-key="w" aria-label="Accelerate"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button id="drift" aria-pressed="false">DRIFT</button>
  </div>
 </div>
 <div id="loading" role="status">Preparing vehicles</div>
-<script defer src="spymobile.js?v=f4f3ad49ed"></script></body></html>
+<script defer src="spymobile.js?v=432d52f705"></script></body></html>
