@@ -71,12 +71,14 @@ canvas{touch-action:none}
  #knob{width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f2feff,#a9dbe6 55%,#6fa9ba);box-shadow:0 5px 14px #00142a80,inset 0 0 0 1px #ffffff80;opacity:.82;transition:transform .16s ease-out,opacity .15s}
  #stick.held{border-color:var(--ice)}
  #stick.held #knob{opacity:1;transition:opacity .15s}
- #actions,#lift{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+ #actions{display:flex;align-items:flex-end;gap:9px}
+ #lift{display:flex;flex-direction:column;align-items:center;gap:9px}
  #pad button{width:62px;height:62px;border-radius:50%;background:#061628b8;border:1px solid #defaff88;box-shadow:0 3px 14px #0003,inset 0 0 14px #91eaff12;color:white;transition:background .09s,color .09s}
  #pad svg{pointer-events:none;width:26px;height:26px;stroke-width:2.4}
  #pad button.held,#pad button[aria-pressed=true]{color:#052832;background:var(--ice);border-color:white}
- #pad #drift{width:84px;height:62px;border-radius:31px;font:bold 11px Arial;letter-spacing:1.6px}
- #drift[hidden],#lift[hidden]{display:none}
+ #pad #fire{width:84px;height:84px}
+ #pad #fire svg{width:44px;height:44px;stroke-width:1.7}
+ #lift[hidden]{display:none}
 }
 @media(max-width:699px),(any-pointer:coarse) and (orientation:portrait){
  body{--pad-clearance:235}
@@ -130,8 +132,8 @@ canvas{touch-action:none}
    <button data-key="e" aria-label="Climb"><svg viewBox="0 0 24 24"><path d="M12 21V8M6 13l6-6 6 6M5 3h14"/></svg></button>
    <button data-key="q" aria-label="Descend"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></button>
   </span>
-  <button id="drift" aria-pressed="false">DRIFT</button>
+  <button id="fire" data-key="fire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6M12 12h.01"/></svg></button>
  </div>
 </div>
 <div id="loading" role="status">Preparing vehicles</div>
-<script defer src="spymobile.js?v=3b34d2ef1b"></script></body></html>
+<script defer src="spymobile.js?v=a2673ea742"></script></body></html>
