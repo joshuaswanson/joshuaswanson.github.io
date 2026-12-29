@@ -236,45 +236,6 @@ html[data-season="christmas"] .section::before {
   filter: var(--cane-shadow);
 }
 
-html[data-season="christmas"] .publication::before {
-  content: "";
-  position: absolute;
-  box-sizing: border-box;
-  height: var(--drift);
-  padding: 0 var(--drift);
-  background-image:
-    url("assets/xmas-drift-left.webp"), url("assets/xmas-drift-right.webp"),
-    url("assets/xmas-drift-mid.webp");
-  background-position:
-    left top,
-    right top,
-    left top;
-  background-size:
-    var(--drift) 100%,
-    var(--drift) 100%,
-    calc(var(--drift) * 6) 100%;
-  background-repeat: no-repeat, no-repeat, round no-repeat;
-  background-origin: padding-box, padding-box, content-box;
-  background-clip: padding-box, padding-box, content-box;
-  filter: var(--snow-shadow);
-  pointer-events: none;
-}
-
-html[data-season="christmas"] .publication {
-  --pad-top: 1.75rem;
-  position: relative;
-}
-
-html[data-season="christmas"] .publication:first-of-type {
-  --pad-top: 0rem;
-}
-
-html[data-season="christmas"] .publication::before {
-  left: 3px;
-  top: calc(var(--pad-top) - 10px);
-  width: 82px;
-}
-
 @media (max-width: 40rem) {
   html[data-season="christmas"] .masthead-inner {
     padding-top: 5rem;

@@ -489,9 +489,7 @@ html[data-theme="dark"] .masthead-boat {
 .publication {
   display: flex;
   gap: 1.1rem;
-  padding-top: 1.75rem;
-  margin-top: 1.75rem;
-  border-top: 1px solid var(--border);
+  margin-top: 2.25rem;
 }
 
 .publication-body {
@@ -503,17 +501,8 @@ html[data-theme="dark"] .masthead-boat {
   margin-top: 0;
 }
 
-.publication-thumb {
-  flex: none;
-  width: 88px;
-  height: 88px;
-  object-fit: cover;
-}
-
 .publication:first-of-type {
-  border-top: none;
   margin-top: 1.5rem;
-  padding-top: 0;
 }
 
 .publication-title {
