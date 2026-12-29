@@ -40,6 +40,11 @@ function stage(grounded = true, wide = false) {
   const rim = new THREE.DirectionalLight(0x9fc4ff, 0.9);
   rim.position.set(5, 3, -4);
   scene.add(rim);
+  if (wide) {
+    const snowBounce = NIGHT ? new THREE.DirectionalLight(0x8fa8e8, 1.4) : new THREE.DirectionalLight(0xe4eeff, 0.65);
+    snowBounce.position.set(-1, -5, 5);
+    scene.add(snowBounce);
+  }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.3, color: 0x2a4468 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -75,25 +80,135 @@ function lumpy(geo, amount, freq, seed = 0) {
   return geo;
 }
 
-function snowball(r, seed) {
-  return lumpy(new THREE.SphereGeometry(r, 96, 64), 0.018, 5 / r, seed);
+function hash3(x, y, z) {
+  const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+  return h - Math.floor(h);
+}
+
+function noise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const ease = (t) => t * t * (3 - 2 * t), mix = THREE.MathUtils.lerp;
+  const u = ease(x - xi), v = ease(y - yi), w = ease(z - zi);
+  const at = (i, j, k) => hash3(xi + i, yi + j, zi + k);
+  return mix(
+    mix(mix(at(0, 0, 0), at(1, 0, 0), u), mix(at(0, 1, 0), at(1, 1, 0), u), v),
+    mix(mix(at(0, 0, 1), at(1, 0, 1), u), mix(at(0, 1, 1), at(1, 1, 1), u), v),
+    w) * 2 - 1;
+}
+
+function fbm(x, y, z, octaves) {
+  let gain = 1, sum = 0, total = 0;
+  for (let o = 0; o < octaves; o++) {
+    sum += gain * noise3(x, y, z);
+    total += gain;
+    x *= 2.03; y *= 2.03; z *= 2.03; gain *= 0.5;
+  }
+  return sum / total;
+}
+
+function grainTexture() {
+  const size = 512, canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d"), img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const wrap = (f) => fbm((x / size) * f, (y / size) * f, 3.7, 1);
+    const g = 128 + 70 * wrap(48) + 50 * (hash3(x, y, 1) - 0.5) + 40 * wrap(16);
+    img.data.set([g, g, g, 255], (y * size + x) * 4);
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 3);
+  return tex;
+}
+
+const packedSnow = new THREE.MeshPhysicalMaterial({
+  color: 0xf3f7fd, roughness: 1, envMapIntensity: 0.5,
+  sheen: 1, sheenColor: 0xdbe8ff, sheenRoughness: 0.7,
+  bumpMap: grainTexture(), bumpScale: 1.1,
+});
+
+// Hand-packed snow: broad lumps from rolling, a finer crust, and shallow
+// hollows where it was patted down.
+function snowball(r, seed, lump = 1) {
+  const geo = new THREE.SphereGeometry(r, 256, 192);
+  const p = geo.attributes.position, v = new THREE.Vector3(), s = seed * 17.3;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const x = v.x / r + s, y = v.y / r, z = v.z / r;
+    const broad = fbm(x * 1.7, y * 1.7, z * 1.7, 3);
+    const crust = fbm(x * 7, y * 7, z * 7, 3);
+    const hollow = Math.max(0, noise3(x * 3.1, y * 3.1 + 5, z * 3.1) - 0.3);
+    v.multiplyScalar(1 + lump * (0.06 * broad + 0.011 * crust - 0.05 * hollow));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function coalLump(r, seed) {
+  const geo = new THREE.IcosahedronGeometry(r, 1);
+  const p = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    v.multiplyScalar(1 + 0.32 * noise3(v.x / r * 1.9 + seed * 3.1, v.y / r * 1.9, v.z / r * 1.9));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function branch(points, r0, r1, seed) {
+  const curve = new THREE.CatmullRomCurve3(points.map((q) => new THREE.Vector3(...q)));
+  const RINGS = 48, SIDES = 10;
+  const geo = new THREE.TubeGeometry(curve, RINGS, 1, SIDES, false);
+  const p = geo.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+  const tint = new Float32Array(p.count * 3);
+  const DARK = new THREE.Color(0x3b2718), PALE = new THREE.Color(0x76553a);
+  for (let k = 0; k < p.count; k++) {
+    const t = Math.floor(k / (SIDES + 1)) / RINGS, side = k % (SIDES + 1) % SIDES;
+    curve.getPointAt(t, c);
+    const knot = 1 + 0.28 * noise3(t * 11 + seed, side * 0.8, seed) + 0.25 * Math.max(0, noise3(t * 5 + seed, 2, seed));
+    v.fromBufferAttribute(p, k).sub(c).multiplyScalar(THREE.MathUtils.lerp(r0, r1, t) * knot).add(c);
+    p.setXYZ(k, v.x, v.y, v.z);
+    DARK.clone().lerp(PALE, 0.5 + 0.5 * noise3(t * 30 + seed, side * 1.7, 4)).toArray(tint, k * 3);
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
+  geo.computeVertexNormals();
+  return mesh(geo, std(0xffffff, 0.95, 0, { vertexColors: true, envMapIntensity: 0.25 }));
 }
 
 function snowman() {
   const g = new THREE.Group();
-  const coal = std(0x1b1d21, 0.55);
-  const wood = std(0x5d3f27, 0.9);
+  const coal = std(0x16171a, 0.42, 0.15);
 
-  const base = mesh(snowball(1.0, 1), snowMat, 0, 0.88, 0); base.scale.y = 0.92; g.add(base);
-  const body = mesh(snowball(0.72, 2), snowMat, 0, 2.12, 0); body.scale.y = 0.95; g.add(body);
-  const head = mesh(snowball(0.5, 3), snowMat, 0, 3.08, 0); g.add(head);
+  const base = mesh(snowball(1.0, 1), packedSnow, 0, 0.88, 0); base.scale.y = 0.9; g.add(base);
+  const body = mesh(snowball(0.72, 2), packedSnow, 0, 2.12, 0); body.scale.y = 0.95; g.add(body);
+  const head = mesh(snowball(0.5, 3, 0.7), packedSnow, 0, 3.08, 0); g.add(head);
   const HY = 3.08, HR = 0.5, BY = 2.12, BR = 0.72;
 
-  for (const sx of [-1, 1]) g.add(mesh(new THREE.SphereGeometry(0.062, 24, 24), coal, sx * 0.17, HY + 0.13, Math.sqrt(HR * HR - 0.17 * 0.17 - 0.13 * 0.13) - 0.005));
-  for (let a = -2; a <= 2; a++) {
-    const x = a * 0.085, y = HY - 0.2 + 0.024 * a * a;
-    g.add(mesh(new THREE.SphereGeometry(0.036, 16, 16), coal, x, y, Math.sqrt(HR * HR - x * x - (y - HY) ** 2)));
+  const collar = mesh(lumpy(new THREE.TorusGeometry(0.43, 0.1, 32, 128), 0.06, 9, 4), packedSnow, 0, 1.68, 0);
+  collar.rotation.x = Math.PI / 2; collar.scale.z = 0.8; g.add(collar);
+  const skirt = mesh(lumpy(new THREE.TorusGeometry(0.6, 0.24, 32, 128), 0.08, 5, 2), packedSnow, 0, 0.04, 0);
+  skirt.rotation.x = Math.PI / 2; skirt.scale.z = 0.5; g.add(skirt);
+  for (const [x, z, r] of [[0.95, 0.5, 0.2], [-1.0, 0.35, 0.16], [0.35, 1.05, 0.13], [-0.55, 0.95, 0.18]]) {
+    const clod = mesh(snowball(r, x * 9, 2.2), packedSnow, x, r * 0.3, z); clod.scale.y = 0.6; g.add(clod);
   }
+
+  const ray = new THREE.Raycaster();
+  function front(ball, x, y) {
+    ball.updateMatrixWorld();
+    ray.set(new THREE.Vector3(x, y, 5), new THREE.Vector3(0, 0, -1));
+    return ray.intersectObject(ball)[0].point.z;
+  }
+  function stud(ball, r, x, y, seed) {
+    const s = mesh(coalLump(r, seed), coal, x, y, front(ball, x, y) + r * 0.25);
+    s.rotation.set(seed, seed * 2.3, seed * 0.7);
+    g.add(s);
+  }
+
+  for (const sx of [-1, 1]) stud(head, 0.068, sx * 0.17, HY + 0.13, sx + 2);
+  for (let a = -2; a <= 2; a++) stud(head, 0.04, a * 0.085, HY - 0.2 + 0.024 * a * a + 0.008 * Math.sin(a * 5), a + 7);
   // A carrot: full at the root end, tapering to a blunt tip, ringed with the
   // shallow darker creases a real one has.
   const carrot = new THREE.ConeGeometry(1, 0.7, 64, 160);
@@ -113,8 +228,8 @@ function snowman() {
   const nose = mesh(carrot, std(0xffffff, 0.78, 0, { vertexColors: true, envMapIntensity: 0.35 }), 0, HY - 0.02, HR + 0.26);
   nose.rotation.x = Math.PI / 2 + 0.06; g.add(nose);
 
-  for (const y of [BY + 0.28, BY + 0.02, BY - 0.24]) g.add(mesh(new THREE.SphereGeometry(0.07, 24, 24), coal, 0, y, Math.sqrt(BR * BR - (y - BY) ** 2) * 0.99));
-  for (const y of [1.25, 0.9]) g.add(mesh(new THREE.SphereGeometry(0.075, 24, 24), coal, 0, y, Math.sqrt(1 - ((y - 0.88) / 0.92) ** 2) * 0.99));
+  [BY + 0.28, BY + 0.02, BY - 0.24].forEach((y, k) => stud(body, 0.078, 0.012 * Math.sin(k * 4), y, k + 13));
+  [1.25, 0.9].forEach((y, k) => stud(base, 0.084, 0.015 * Math.cos(k * 3), y, k + 19));
 
   const red = std(0xc8202b, 0.85);
   const cream = std(0xf3ecdf, 0.85);
@@ -173,9 +288,11 @@ function snowman() {
 
   function arm(side) {
     const a = new THREE.Group();
-    a.add(mesh(new THREE.CylinderGeometry(0.03, 0.045, 1.15, 12), wood, 0, 0.575, 0));
-    const t1 = mesh(new THREE.CylinderGeometry(0.018, 0.026, 0.34, 8), wood, 0.1, 0.98, 0); t1.rotation.z = -0.75; a.add(t1);
-    const t2 = mesh(new THREE.CylinderGeometry(0.018, 0.026, 0.3, 8), wood, -0.09, 0.86, 0); t2.rotation.z = 0.7; a.add(t2);
+    const k = side * 0.5 + 1;
+    a.add(branch([[0, 0, 0], [0.03 * k, 0.3, 0.03], [-0.04, 0.62, -0.02 * k], [0.03, 0.9, 0.02], [0.01 * k, 1.2, 0]], 0.046, 0.017, side + 3));
+    a.add(branch([[0.02, 0.8, 0.01], [0.13, 0.95, 0.03 * k], [0.19, 1.14, 0]], 0.02, 0.009, side + 5));
+    a.add(branch([[-0.03, 0.62, -0.01], [-0.12, 0.78, -0.03], [-0.15, 0.94 + 0.04 * k, 0.02]], 0.022, 0.009, side + 8));
+    a.add(branch([[0.01, 1.08, 0], [-0.06, 1.2, 0.02 * k], [-0.09, 1.32, 0.01]], 0.014, 0.007, side + 11));
     a.position.set(side * 0.62, 2.25, 0.05);
     a.rotation.z = -side * 1.02; a.rotation.x = 0.15;
     return a;
@@ -770,7 +887,6 @@ function yard() {
   }
   place(snowman(), -2.7, 0.6, 1.08);
   place(tree(11), 3.4, 0, 0.95);
-  place(tree(23), 6.3, -1.9, 0.64, 1.1);
   place(tree(37), -9.2, -2.6, 0.55, 2.3);
   place(tree(41), 9.6, -3.4, 0.45, 0.7);
   place(tree(53), -6.9, -4.4, 0.38, 4.1);
