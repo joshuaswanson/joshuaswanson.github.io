@@ -589,9 +589,6 @@ html[data-theme="dark"] .masthead-boat {
    ========================================================================== */
 
 .project-grid {
-  /* Every card reserves this much room for its wordmark, so the descriptions
-     below them line up across a row whatever shape the mark is. */
-  --mark-h: 8.5rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 2.5rem;
@@ -599,16 +596,15 @@ html[data-theme="dark"] .masthead-boat {
 }
 
 .project-body {
-  flex: 1;
-  display: grid;
-  grid-template-rows: minmax(var(--mark-h), auto) auto 1fr;
+  display: contents;
 }
 
 .project-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   min-width: 0;
-  padding: 1.5rem 0;
+  padding-top: 3.25rem;
 }
 
 .project-grid > .project-card:nth-child(-n + 3) {
@@ -1492,7 +1488,7 @@ blockquote {
   }
 
   .project-grid > .project-card:nth-child(3) {
-    padding-top: 1.5rem;
+    padding-top: 3.25rem;
   }
 }
 
@@ -1553,7 +1549,7 @@ blockquote {
   }
 
   .project-grid > .project-card:nth-child(2) {
-    padding-top: 1.5rem;
+    padding-top: 3.25rem;
   }
 }
 
