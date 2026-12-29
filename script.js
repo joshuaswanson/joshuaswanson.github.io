@@ -30,6 +30,8 @@ const translations = {
       "En cartoonhafte U-Boot-Shooter under Wasser. Tauch ab, wenn du di trausch!",
     "project-sailboat-desc":
       "Stüür e Yacht dur alles vo liechter Brise bis zum Orkan.",
+    "project-spymobile-desc":
+      "Fahr s unglaubliche Spymobile!",
     "project-ios-desc":
       "Live Prozess-Monitor für es per USB aagschlossnigs iPhone oder iPad. Wie de macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":
@@ -68,6 +70,8 @@ const translations = {
       "Ein cartoonhafter U-Boot-Shooter unter Wasser. Tauch ein, wenn du dich traust!",
     "project-sailboat-desc":
       "Steuere eine Yacht durch alles von leichter Brise bis zum Orkan.",
+    "project-spymobile-desc":
+      "Fahr das unglaubliche Spymobile!",
     "project-ios-desc":
       "Live-Prozessmonitor für ein per USB angeschlossenes iPhone oder iPad. Wie der macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":

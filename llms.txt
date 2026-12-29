@@ -33,6 +33,7 @@ Paper: https://arxiv.org/abs/2510.21842
 - LaTeX PDF Translator: translate non-English LaTeX-typeset PDFs to English while preserving mathematical notation. https://joshuaswanson.github.io/latex-pdf-translator/
 - Sailboat Simulator: take the helm of a sailing yacht in anything from a light breeze to a hurricane. https://joshuaswanson.github.io/sailboat-simulator/
 - Slides to Video: turn a slide deck into a narrated video with AI voice cloning. https://github.com/joshuaswanson/slides-to-video
+- Spymobile: drive the amazing spymobile. https://joshuaswanson.github.io/spymobile/
 - SSH GUI: Finder-style desktop GUI for SSH servers, with a column browser, integrated terminal, and drag-and-drop file transfer. https://github.com/joshuaswanson/ssh-gui
 - Submania: dive a submarine into the trench and bolt on more guns. https://joshuaswanson.github.io/submania/
 - The Ultimate Guide to Swiss German for English Speakers: a practical guide to the Zurich dialect. https://joshuaswanson.github.io/swiss-german/
