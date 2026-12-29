@@ -29,7 +29,7 @@ const translations = {
     "project-submania-desc":
       "En cartoonhafte U-Boot-Shooter under Wasser. Tauch ab, wenn du di trausch!",
     "project-sailboat-desc":
-      "Stüür e Yacht dur alles vo liechter Brise bis zum Orkan.",
+      "Übernimm s Stüür vo dinere Lieblingsyacht!",
     "project-spymobile-desc":
       "Fahr s unglaubliche Spymobile!",
     "project-ios-desc":
@@ -69,7 +69,7 @@ const translations = {
     "project-submania-desc":
       "Ein cartoonhafter U-Boot-Shooter unter Wasser. Tauch ein, wenn du dich traust!",
     "project-sailboat-desc":
-      "Steuere eine Yacht durch alles von leichter Brise bis zum Orkan.",
+      "Übernimm das Steuer deiner Lieblingsyacht!",
     "project-spymobile-desc":
       "Fahr das unglaubliche Spymobile!",
     "project-ios-desc":
