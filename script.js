@@ -31,7 +31,7 @@ const translations = {
     "project-sailboat-desc":
       "Übernimm s Stüür vo dinere Lieblingsyacht!",
     "project-spymobile-desc":
-      "Fahr s unglaubliche Spymobile!",
+      "Mach e Probefahrt mit em unglaubliche Spymobile!",
     "project-ios-desc":
       "Live Prozess-Monitor für es per USB aagschlossnigs iPhone oder iPad. Wie de macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":
@@ -71,7 +71,7 @@ const translations = {
     "project-sailboat-desc":
       "Übernimm das Steuer deiner Lieblingsyacht!",
     "project-spymobile-desc":
-      "Fahr das unglaubliche Spymobile!",
+      "Mach eine Probefahrt mit dem unglaublichen Spymobile!",
     "project-ios-desc":
       "Live-Prozessmonitor für ein per USB angeschlossenes iPhone oder iPad. Wie der macOS Activity Monitor, aber für iOS.",
     "project-latex-desc":
