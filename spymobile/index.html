@@ -3,7 +3,7 @@
 <title>Spymobile</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-8%20-8%2080%2080%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22blade%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c8fdff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2345e6f7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231a93d6%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%22-8%22%20y%3D%22-8%22%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2218%22%20fill%3D%22%23071422%22%2F%3E%3Cpath%20fill%3D%22url%28%23blade%29%22%20d%3D%22M62%208C40%204.5%2017%208.5%207.5%2021.5C3%2028%208.5%2030.7%2017%2030.7H45C33%2028%2026.5%2026%2029%2022.5C33.5%2016%2046%2012.5%2062%208Z%22%2F%3E%3Cpath%20fill%3D%22url%28%23blade%29%22%20d%3D%22M62%208C40%204.5%2017%208.5%207.5%2021.5C3%2028%208.5%2030.7%2017%2030.7H45C33%2028%2026.5%2026%2029%2022.5C33.5%2016%2046%2012.5%2062%208Z%22%20transform%3D%22rotate%28180%2032%2032%29%22%2F%3E%3C%2Fsvg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 47%,#234257 0%,#101e2b 45%,#060b12 82%);color:#f4f9ff;font:14px Arial,sans-serif;overflow:hidden;height:100dvh;--ice:#61f6ff;--pad:clamp(15px,4vw,70px)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 47%,#234257 0%,#101e2b 45%,#060b12 82%);color:#f4f9ff;font:14px Arial,sans-serif;overflow:hidden;height:100dvh;--ice:#61f6ff;--type:'American Typewriter','Courier Prime','Courier New',monospace;--title:'Avenir Next Condensed','HelveticaNeue-CondensedBold','Bahnschrift','Roboto Condensed','Arial Narrow',Arial,sans-serif;--pad:clamp(15px,4vw,70px)}
 canvas{position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
 header,section,nav,footer{position:absolute;display:flex;align-items:center}
 header{left:var(--pad);right:var(--pad);top:4.5%;gap:12px}
@@ -11,21 +11,21 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .brand{display:flex;align-items:center;gap:9px;pointer-events:none}
 #logo{width:44px;height:auto;stroke:none}
 #wordmark{width:172px;height:auto;stroke-width:5.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
-.driving .brand{background:linear-gradient(100deg,#04101df2,#061322c4);padding:7px 15px 7px 10px;border-radius:10px}
-button{color:#c3d1df;background:#0e1926b0;border:1px solid #ffffff24;border-radius:10px;display:grid;place-items:center;cursor:pointer;height:42px;width:42px;transition:.22s}
+.driving .brand{background:linear-gradient(100deg,#04101df2,#061322c4);padding:7px 15px 7px 10px;border-radius:4px}
+button{color:#c3d1df;background:#0e1926b0;border:1px solid #ffffff24;border-radius:4px;display:grid;place-items:center;cursor:pointer;height:42px;width:42px;transition:.22s}
 button:hover{background:#203547;color:white}button[aria-pressed=true]{color:var(--ice);background:#143341;border-color:#50deefaa}
 section{pointer-events:none;top:15%;left:var(--pad);align-items:flex-start;flex-direction:column}
-label{color:var(--ice);text-transform:uppercase;letter-spacing:2.5px;font:12px monospace;letter-spacing:2px;display:flex;align-items:center;gap:10px}
-label:before{content:"";width:27px;height:2px;background:currentColor}h1{margin:7px 0;font:italic 950 clamp(28px,3.8vw,64px)/1 Arial;letter-spacing:-.045em;text-transform:uppercase}
+label{color:var(--ice);text-transform:uppercase;font:13px var(--type);letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+label:before{content:"";width:27px;height:2px;background:currentColor}h1{margin:7px 0;font:600 clamp(30px,4vw,66px)/1 var(--title);letter-spacing:.02em;text-transform:uppercase}
 nav,footer{left:50%;transform:translateX(-50%)}nav{bottom:8%;width:min(760px,92%);gap:8px}
-nav button{flex:1;height:clamp(76px,11vh,106px);font:600 13px Arial;gap:6px;padding:10px 0 13px;position:relative;background:linear-gradient(#162231e6,#0b131dee);border-radius:13px}
+nav button{flex:1;height:clamp(76px,11vh,106px);font:600 14px var(--title);letter-spacing:.05em;gap:6px;padding:10px 0 13px;position:relative;background:linear-gradient(#162231e6,#0b131dee);border-radius:4px}
 nav svg{width:76%;max-width:90px;height:38px;stroke-width:1.9;fill:currentColor;stroke:none}
 nav button[aria-pressed=true]{background:linear-gradient(#103340,#12506580);box-shadow:inset 0 0 24px #48edff13,0 0 22px #23d9ff0e}
 nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;width:32%;height:3px;background:var(--ice);box-shadow:0 0 12px cyan;border-radius:2px}
 footer{bottom:3%;gap:10px;color:#94a9bb;white-space:nowrap;font-size:12px}@media(max-width:680px){footer{display:none}header{gap:7px}#wordmark{width:128px}#logo{width:32px}header button{width:36px;height:36px}nav{gap:4px;width:96%}nav button{font-size:clamp(9px,2.6vw,12px);height:72px;gap:1px}nav svg{width:90%}section{top:16%}}
 @media(max-height:550px){section{top:20%}footer{display:none}nav{bottom:3%;width:68%}nav button{height:54px;font-size:10px;gap:0;padding:2px 0 6px}nav svg{height:26px}h1{font-size:22px}}
 
-#drive{display:flex;justify-content:center;gap:7px;width:108px;margin-left:auto;font:bold 11px Arial;letter-spacing:1.5px}
+#drive{display:flex;justify-content:center;gap:7px;width:148px;margin-left:auto;font:600 13px var(--title);letter-spacing:.12em}
 h1,nav,nav button,nav svg{transition:width .54s ease,height .54s ease,bottom .54s ease,font-size .54s ease,opacity .28s ease,padding .54s ease}
 #bearing{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#081b2abf;border:1px solid #d5faff65;box-shadow:0 2px 8px #001c3059}
 .driving #bearing.visible{opacity:1}
@@ -50,7 +50,7 @@ canvas{touch-action:none}
 @media(any-pointer:coarse),(max-width:760px){
  footer{display:none}
  header{top:max(12px,env(safe-area-inset-top));left:var(--left);right:var(--right);gap:8px}
- #drive{width:98px;height:44px;background:#0b1a2cca}
+ #drive{width:136px;height:44px;background:#0b1a2cca}
  #drive span{display:inline}
  #logo{width:32px}.brand{gap:7px}
  #wordmark{width:clamp(104px,32vw,136px)}
@@ -61,10 +61,12 @@ canvas{touch-action:none}
  nav button{height:clamp(60px,10dvh,84px)}
  nav svg{width:95%;height:30px}
  .driving nav svg{width:92%;height:23px}
- .driving nav button{height:54px;background:#071528d9;border-radius:11px}
+ .driving nav button{height:54px;background:#071528d9;border-radius:4px}
  .driving nav button[aria-pressed=true]{background:#0b4352ed}
  .driving nav button:disabled{opacity:.58}
  .driving #pad{display:flex;align-items:end;justify-content:space-between;position:absolute;left:var(--left);right:var(--right);bottom:var(--bottom)}
+ body:not(.driving):not(.preparing) #pad{display:flex;justify-content:flex-end;position:absolute;right:var(--right);bottom:calc(var(--bottom) + clamp(60px,10dvh,84px) + 18px)}
+ body:not(.driving) #stick,body:not(.driving) #lift{display:none}
  #stick{--size:clamp(124px,36vw,148px);width:var(--size);height:var(--size);position:relative;display:grid;place-items:center;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#06162833 30%,#061628a8);border:1px solid #defaff66;box-shadow:0 3px 18px #0003,inset 0 0 22px #91eaff1c;transition:border-color .15s}
  #stick:before{content:"";position:absolute;inset:-16px;border-radius:50%}
  #knob{width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f2feff,#a9dbe6 55%,#6fa9ba);box-shadow:0 5px 14px #00142a80,inset 0 0 0 1px #ffffff80;opacity:.82;transition:transform .16s ease-out,opacity .15s}
@@ -107,13 +109,26 @@ canvas{touch-action:none}
  #stick{--size:124px}
 }
 
-#loading{display:none}
-.preparing #loading{display:block;position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font:12px monospace;text-transform:uppercase;letter-spacing:2px;color:var(--ice);overflow:hidden;padding:12px 0;white-space:nowrap}
-#loading:after{content:"";display:block;margin-top:12px;height:2px;background:var(--ice);animation:scan 1.1s ease-in-out infinite alternate}
-@keyframes scan{from{transform:translateX(-76%)}to{transform:translateX(76%)}}
+@property --bore{syntax:'<length>';inherits:true;initial-value:0px}
+#loading{--bore:193vmin;position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0;background:radial-gradient(circle,transparent calc(var(--bore) - 1px),#000 var(--bore),#0d1216 calc(var(--bore)*1.02),#1a2126 calc(var(--bore)*1.35),#0b0f12 calc(var(--bore)*1.72),#040607 calc(var(--bore)*2.6));transition:--bore 1.15s cubic-bezier(.6,0,.35,1),opacity .35s .85s,visibility 0s 1.2s}
+.preparing #loading{--bore:27.6vmin;visibility:visible;opacity:1;transition:none}
+#loading>svg{position:absolute;left:50%;top:50%}
+#barrel{width:120vmin;height:120vmin;margin:-60vmin;stroke:none;transform:scale(7);transition:transform 1.15s cubic-bezier(.6,0,.35,1)}
+.preparing #barrel{transform:none;transition:none}
+#rifling{transform-origin:0 0;animation:twist 9s linear infinite}
+@keyframes twist{to{transform:rotate(360deg)}}
+#sight{width:55vmin;height:55vmin;margin:-27.5vmin;stroke:#dfe9ec;stroke-width:.35;transition:opacity .25s;opacity:0}
+.preparing #sight{opacity:1}
+#sight .step{stroke:#ffffff2e;stroke-width:1.3;stroke-linecap:butt;transition:stroke .3s}
+#loading[data-step="1"] .step:nth-child(-n+1),#loading[data-step="2"] .step:nth-child(-n+2),#loading[data-step="3"] .step:nth-child(-n+3),#loading[data-step="4"] .step{stroke:var(--ice)}
+#status{position:relative;z-index:1;align-self:end;margin-bottom:max(7vmin,env(safe-area-inset-bottom));font:clamp(12px,2vmin,16px) var(--type);letter-spacing:.06em;color:#e6e2d6;opacity:0;transition:opacity .2s}
+.preparing #status{opacity:1}
+.preparing header{z-index:1}
+.preparing section{visibility:hidden}
+@media(orientation:portrait){#status{margin-bottom:18vh}}
 .preparing nav,.preparing footer,.preparing #drive{visibility:hidden}
 .preparing canvas{pointer-events:none}
-@media(prefers-reduced-motion:reduce){#loading:after{animation:none}}
+@media(prefers-reduced-motion:reduce){#rifling{animation:none}#loading,#barrel{transition-duration:0s;transition-delay:0s}}
 footer{gap:clamp(14px,2.2vw,30px);bottom:14px}
 .hint{display:flex;align-items:center;gap:5px}
 .hint>span:last-child{margin-left:4px}
@@ -130,10 +145,10 @@ kbd.held{color:#052832;background:var(--ice);border-color:#fff;border-bottom-wid
 <body class="preparing">
 <canvas aria-label="Interactive 3D vehicle"></canvas>
 <header><div class="brand" role="img" aria-label="Spymobile"><svg id="logo" viewBox="1 5 62 54" aria-hidden="true"><defs><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8fdff"/><stop offset=".5" stop-color="#45e6f7"/><stop offset="1" stop-color="#1a93d6"/></linearGradient></defs><path fill="url(#blade)" d="M62 8C40 4.5 17 8.5 7.5 21.5C3 28 8.5 30.7 17 30.7H45C33 28 26.5 26 29 22.5C33.5 16 46 12.5 62 8Z"/><path fill="url(#blade)" d="M62 8C40 4.5 17 8.5 7.5 21.5C3 28 8.5 30.7 17 30.7H45C33 28 26.5 26 29 22.5C33.5 16 46 12.5 62 8Z" transform="rotate(180 32 32)"/></svg><svg id="wordmark" viewBox="-5.5 -1 242 24.5" aria-hidden="true"><path transform="skewX(-13)" d="M23 3H6L2.6 6.4V10.6H20.4V15.6L17 19H0M32.6 22V3H49L52.4 6.4V10.8L49 14.2H37M59 .4V8.6L62.4 12H77.6M77.6 .4V15.6L74.2 19H60M88.6 22V3H107L110.4 6.4V22M99.5 6V17M124 3H136L139.4 6.4V15.6L136 19H122L118.6 15.6V6.4L122 3H125M152 11H165.5M147 3H164L167.4 6.4V15.6L164 19H149.6V7.5M178.6 .4V22M189.6 .4V15.6L193 19H207M213 3H234M216 11H231M213 19H234"/></svg></div>
-<button id="drive" title="Drive / Studio" aria-pressed="false" aria-label="Drive or return to studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 10h20M12 22v-8l-9-4m9 4 9-4"/></svg><span>DRIVE</span></button>
+<button id="drive" title="Drive / Studio" aria-pressed="false" aria-label="Drive or return to studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 10h20M12 22v-8l-9-4m9 4 9-4"/></svg><span>TEST DRIVE</span></button>
 </header>
 <div id="bearing" role="img" aria-label="Direction to island"><svg viewBox="0 0 24 24"><path d="M12 1 21 22 12 17 3 22Z"/></svg></div>
-<section aria-live="polite"><label>Mode 01 / 05</label><h1>Sports car</h1></section>
+<section aria-live="polite"><label>Classified 01 / 05</label><h1>Sports car</h1></section>
 <nav aria-label="Vehicle modes"></nav>
 <footer></footer>
 <div id="pad" role="group" aria-label="Driving controls">
@@ -146,5 +161,7 @@ kbd.held{color:#052832;background:var(--ice);border-color:#fff;border-bottom-wid
   <button id="fire" data-key="fire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6M12 12h.01"/></svg></button>
  </div>
 </div>
-<div id="loading" role="status">Preparing vehicles</div>
-<script defer src="spymobile.js?v=a535df9caa"></script></body></html>
+<div id="loading" data-step="1"><svg id="barrel" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="land" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="41"><stop offset=".55" stop-color="#090c0e"/><stop offset=".6" stop-color="#8b9ba3"/><stop offset=".74" stop-color="#3f4b52"/><stop offset="1" stop-color="#0d1215" stop-opacity="0"/></radialGradient><linearGradient id="gleam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcebef" stop-opacity=".5"/><stop offset=".45" stop-color="#8fa3aa" stop-opacity="0"/><stop offset="1" stop-color="#b8ccd2" stop-opacity=".22"/></linearGradient></defs><g id="rifling"><path fill="url(#land)" d="M23.00 0.00L23.36 3.56L23.65 6.38L23.80 9.08L23.80 11.76L23.63 14.44L23.27 17.13L22.71 19.83L21.93 22.53L20.94 25.22L19.73 27.89L18.29 30.51L16.63 33.08L14.73 35.56L12.61 37.96A40 40 0 0 1 -9.48 38.86L-6.41 37.96L-3.48 36.86L-0.71 35.57L1.90 34.11L4.35 32.50L6.61 30.74L8.70 28.86L10.61 26.87L12.35 24.79L13.92 22.61L15.34 20.34L16.65 17.97L17.90 15.43L19.49 12.22A23 23 0 0 0 23.00 0.00ZM11.50 19.92L8.59 22.01L6.30 23.67L4.04 25.16L1.72 26.50L-0.69 27.68L-3.20 28.72L-5.82 29.58L-8.55 30.26L-11.37 30.75L-14.29 31.03L-17.28 31.10L-20.33 30.94L-23.43 30.54L-26.57 29.90A40 40 0 0 1 -38.39 11.22L-36.08 13.43L-33.66 15.41L-31.16 17.17L-28.59 18.70L-25.97 20.01L-23.32 21.10L-20.65 21.97L-17.97 22.63L-15.29 23.09L-12.62 23.36L-9.94 23.46L-7.24 23.40L-4.41 23.21L-0.84 22.98A23 23 0 0 0 11.50 19.92ZM-11.50 19.92L-14.76 18.45L-17.35 17.29L-19.77 16.07L-22.09 14.74L-24.32 13.25L-26.47 11.59L-28.53 9.75L-30.48 7.73L-32.32 5.53L-34.02 3.14L-35.57 0.59L-36.96 -2.14L-38.17 -5.02L-39.18 -8.06A40 40 0 0 1 -28.92 -27.64L-29.67 -24.53L-30.18 -21.44L-30.45 -18.40L-30.49 -15.41L-30.32 -12.48L-29.93 -9.64L-29.35 -6.89L-28.58 -4.24L-27.64 -1.70L-26.54 0.75L-25.29 3.12L-23.88 5.43L-22.31 7.79L-20.32 10.77A23 23 0 0 0 -11.50 19.92ZM-23.00 0.00L-23.36 -3.56L-23.65 -6.38L-23.80 -9.08L-23.80 -11.76L-23.63 -14.44L-23.27 -17.13L-22.71 -19.83L-21.93 -22.53L-20.94 -25.22L-19.73 -27.89L-18.29 -30.51L-16.63 -33.08L-14.73 -35.56L-12.61 -37.96A40 40 0 0 1 9.48 -38.86L6.41 -37.96L3.48 -36.86L0.71 -35.57L-1.90 -34.11L-4.35 -32.50L-6.61 -30.74L-8.70 -28.86L-10.61 -26.87L-12.35 -24.79L-13.92 -22.61L-15.34 -20.34L-16.65 -17.97L-17.90 -15.43L-19.49 -12.22A23 23 0 0 0 -23.00 0.00ZM-11.50 -19.92L-8.59 -22.01L-6.30 -23.67L-4.04 -25.16L-1.72 -26.50L0.69 -27.68L3.20 -28.72L5.82 -29.58L8.55 -30.26L11.37 -30.75L14.29 -31.03L17.28 -31.10L20.33 -30.94L23.43 -30.54L26.57 -29.90A40 40 0 0 1 38.39 -11.22L36.08 -13.43L33.66 -15.41L31.16 -17.17L28.59 -18.70L25.97 -20.01L23.32 -21.10L20.65 -21.97L17.97 -22.63L15.29 -23.09L12.62 -23.36L9.94 -23.46L7.24 -23.40L4.41 -23.21L0.84 -22.98A23 23 0 0 0 -11.50 -19.92ZM11.50 -19.92L14.76 -18.45L17.35 -17.29L19.77 -16.07L22.09 -14.74L24.32 -13.25L26.47 -11.59L28.53 -9.75L30.48 -7.73L32.32 -5.53L34.02 -3.14L35.57 -0.59L36.96 2.14L38.17 5.02L39.18 8.06A40 40 0 0 1 28.92 27.64L29.67 24.53L30.18 21.44L30.45 18.40L30.49 15.41L30.32 12.48L29.93 9.64L29.35 6.89L28.58 4.24L27.64 1.70L26.54 -0.75L25.29 -3.12L23.88 -5.43L22.31 -7.79L20.32 -10.77A23 23 0 0 0 11.50 -19.92Z"/></g><circle r="23.6" fill="none" stroke="#05080a" stroke-width="1.4"/><circle r="24.4" fill="none" stroke="url(#gleam)" stroke-width=".5"/></svg>
+<svg id="sight" viewBox="-50 -50 100 100" aria-hidden="true"><path class="step" d="M2.30 -45.94A46 46 0 0 1 45.94 -2.30"/><path class="step" d="M45.94 2.30A46 46 0 0 1 2.30 45.94"/><path class="step" d="M-2.30 45.94A46 46 0 0 1 -45.94 2.30"/><path class="step" d="M-45.94 -2.30A46 46 0 0 1 -2.30 -45.94"/><path opacity=".55" d="M-41 0H-5M5 0H41M0-41V-5M0 5V41M-30 -1.6v3.2M-1.6 -30h3.2M-24 -2.6v5.2M-2.6 -24h5.2M-18 -1.6v3.2M-1.6 -18h3.2M-12 -2.6v5.2M-2.6 -12h5.2M-6 -1.6v3.2M-1.6 -6h3.2M6 -1.6v3.2M-1.6 6h3.2M12 -2.6v5.2M-2.6 12h5.2M18 -1.6v3.2M-1.6 18h3.2M24 -2.6v5.2M-2.6 24h5.2M30 -1.6v3.2M-1.6 30h3.2"/><circle r=".7" fill="#ff4a3c" stroke="none"/></svg>
+<div id="status" role="status">Establishing secure link</div></div>
+<script defer src="spymobile.js?v=49c7c28056"></script></body></html>
