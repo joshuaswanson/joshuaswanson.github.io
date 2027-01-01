@@ -634,7 +634,7 @@ html[data-theme="dark"] .masthead-boat {
    sea's own colour, and on a dark page it goes back to white. */
 .wm-sail {
   display: block;
-  width: 9.5rem;
+  width: 12rem;
   color: #0b3a49;
 }
 
