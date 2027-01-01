@@ -28,10 +28,10 @@ Paper: https://arxiv.org/abs/2510.21842
 
 ## Side Projects
 - Battleship Bonanza: cute boats, big guns, two attachments, race to the finish. https://joshuaswanson.github.io/battleship-bonanza/
+- Boat Simulator: take the helm of your favorite yacht. https://joshuaswanson.github.io/boat-simulator/
 - Cursed Chess: what if the first rogue AI was a chess bot? https://joshuaswanson.github.io/cursed-chess/
 - iOS Activity Monitor: live process monitor for a USB-tethered iPhone or iPad. https://github.com/joshuaswanson/ios-activity-monitor
 - LaTeX PDF Translator: translate non-English LaTeX-typeset PDFs to English while preserving mathematical notation. https://joshuaswanson.github.io/latex-pdf-translator/
-- Sailboat Simulator: take the helm of your favorite yacht. https://joshuaswanson.github.io/sailboat-simulator/
 - Slides to Video: turn a slide deck into a narrated video with AI voice cloning. https://github.com/joshuaswanson/slides-to-video
 - Spymobile: drive the amazing spymobile. https://joshuaswanson.github.io/spymobile/
 - SSH GUI: Finder-style desktop GUI for SSH servers, with a column browser, integrated terminal, and drag-and-drop file transfer. https://github.com/joshuaswanson/ssh-gui
