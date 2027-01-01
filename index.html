@@ -118,15 +118,11 @@
       })();
     </script>
 
-    <!-- The Christmas season runs from 1 December to Epiphany. ?season=christmas
-         and ?season=none override the calendar. -->
+    <!-- The Christmas theme is off unless ?season=christmas asks for it. -->
     <script>
       (function () {
         var asked = new URLSearchParams(location.search).get("season");
-        var now = new Date();
-        var inSeason =
-          now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
-        if (asked ? asked !== "christmas" : !inSeason) return;
+        if (asked !== "christmas") return;
         document.documentElement.dataset.season = "christmas";
         document
           .querySelector('link[rel="icon"]')
