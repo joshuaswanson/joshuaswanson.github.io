@@ -4402,14 +4402,23 @@ void main() {
     return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
   }
 
+      float crests(vec2 p) { return 1.0 - abs(2.0 * noise(p) - 1.0); }
       void main() {
         vec3 d = normalize(toward);
         vec3 color = mix(vec3(0.004, 0.075, 0.15), vec3(0.012, 0.23, 0.36), smoothstep(-0.55, 0.0, d.y));
         color = mix(color, vec3(0.10, 0.56, 0.66), smoothstep(-0.05, 0.6, d.y));
         vec3 sun = normalize(vec3(0.15, 1.0, 0.1));
-        vec2 around = normalize(d.xz - sun.xz * d.y + 1e-4);
+        vec2 fromSun = d.xz - sun.xz * d.y;
+        vec2 around = normalize(fromSun + 1e-4);
         float shafts = noise(around * 9.0 + seconds * 0.06) * noise(around * 21.0 - seconds * 0.09);
-        color += vec3(0.20, 0.50, 0.50) * shafts * smoothstep(-0.25, 0.55, d.y);
+        color += vec3(0.20, 0.50, 0.50) * shafts * smoothstep(-0.25, 0.55, d.y) * smoothstep(0.35, 0.9, length(fromSun));
+        float overhead = smoothstep(0.45, 0.95, d.y);
+        vec2 surface = d.xz / max(d.y, 0.3);
+        vec2 swell = surface + 0.16 * vec2(noise(surface * 5.0 + seconds * 0.15), noise(surface * 5.0 - seconds * 0.12));
+        float glints = pow(crests(swell * 11.0 + seconds * 0.25) * crests(swell.yx * 15.0 - seconds * 0.2), 2.5);
+        float sunlight = exp(-9.0 * dot(fromSun, fromSun));
+        color = mix(color, vec3(0.03, 0.36, 0.48), 0.75 * overhead);
+        color += overhead * (vec3(0.05, 0.16, 0.15) * sunlight + vec3(0.25, 0.42, 0.38) * glints * (0.35 + 0.65 * sunlight));
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
         gl_FragColor.rgb += (hash(gl_FragCoord.xy) - 0.5) / 160.0;

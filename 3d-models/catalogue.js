@@ -167,11 +167,22 @@ async function reshape(card, change) {
   card.link.classList.remove('moving');
 }
 
+const play = document.querySelector('.play');
+
+function offer(game) {
+  play.hidden = !game;
+  if (!game) return;
+  play.href = game.url;
+  play.querySelector('img').src = game.logo;
+  play.querySelector('img').alt = game.name;
+}
+
 function arrange(card, isOpen) {
   const { body } = document;
   card.link.classList.toggle('open', isOpen);
   body.classList.toggle('loading', isOpen);
   document.querySelector('main').inert = isOpen;
+  offer(isOpen ? card.model.game : null);
   document.title = isOpen ? card.model.name : title;
   if (!isOpen) {
     delete body.dataset.model;

@@ -79,6 +79,32 @@ iframe.leaving { opacity: 0; transition-duration: 0.25s; }
 .loading .back::after { opacity: 1; transition-delay: 0.4s; }
 @keyframes spin { to { rotate: 1turn; } }
 
+.play {
+  position: fixed;
+  z-index: 4;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  padding: 0 24px 0 26px;
+  border-radius: 32px;
+  color: #0a3a52;
+  background: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: scale 0.2s;
+  view-transition-name: play;
+}
+.play[hidden] { display: none; }
+.play:hover { scale: 1.05; }
+.play:active { scale: 0.97; }
+.play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.play img { width: auto; height: 36px; }
+
 @media (max-width: 760px) {
   :root { --narrowest: 145px; }
   .card, .more { border-radius: 14px; }
