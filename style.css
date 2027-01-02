@@ -206,8 +206,8 @@ h3 {
 .portrait img {
   display: block;
   width: 100%;
-  transform: scale(1.32);
-  transform-origin: 50% 12%;
+  transform: scale(1.55);
+  transform-origin: 50% 8%;
   user-select: none;
   -webkit-user-drag: none;
 }
