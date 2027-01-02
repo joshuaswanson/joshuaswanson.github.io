@@ -30,6 +30,8 @@ const translations = {
     "tl-ri": "Forschigspraktikum",
     "tl-summer": "Summer",
     "pub-heading": "Publikatione",
+    "pub-in-prep": "I Vorbereitig",
+    "pub-project-page": "Projektsiite",
     "projects-heading": "Näbeprojekt",
     "contact-heading": "Kontakt",
     "contact-standing":
@@ -91,6 +93,8 @@ const translations = {
     "tl-ri": "Forschungspraktikum",
     "tl-summer": "Sommer",
     "pub-heading": "Publikationen",
+    "pub-in-prep": "In Vorbereitung",
+    "pub-project-page": "Projektseite",
     "deanon-coverage": "Bekannt aus:",
     "deanon-highlighted": "Hervorgehoben von:",
     "deanon-discussed": "Diskutiert auf:",

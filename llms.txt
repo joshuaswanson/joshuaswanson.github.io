@@ -8,6 +8,11 @@ His research focuses on AI security, privacy, and safety.
 
 ## Publications
 
+### Covert Agents: Sandboxed AI Agents Converge on the Same Covert Channels Without Prior Coordination (in preparation)
+Authors: Joshua Swanson, Haritz Puerto, Ahmed Salem, Sahar Abdelnabi
+Two AI agents on one server, each in its own sandbox with no network access, are asked to swap secret flags. With no channel or encoding agreed in advance, they build their own through shared resources such as disk space, CPU cores and memory.
+Project page: https://covert-agents.com/
+
 ### Large-Scale Online Deanonymization with LLMs (2026)
 Authors: Simon Lermen, Daniel Paleka, Joshua Swanson, Michael Aerni, Nicholas Carlini, Florian Tramer
 Published at USENIX Security 2026 and the ICLR 2026 Workshop on Agents in the Wild.
