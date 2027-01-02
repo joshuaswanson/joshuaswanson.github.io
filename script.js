@@ -6,13 +6,29 @@
 const translations = {
   ch: {
     "about-position":
-      'Ich schaffe am <a href="https://is.mpg.de/">Max-Planck-Institut für Intelligente Systeme</a> i de <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>-Gruppe under de Betreuig vo <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.',
-    "about-education":
-      'Vorhär han ich en MSc i Informatik vo de <a href="https://ethz.ch/en.html">ETH Züri</a> gmacht, mit Schwerpunkt Machine Intelligence und Minor i Data Management. Mis Bachelorstudium han ich a de <a href="https://www.washington.edu">University of Washington</a> gmacht, mit emene BA i Mathematik und emene BSc i Informatik.',
+      'Hoi, ich bi de Joshua Swanson! Ich schaffe am <a href="https://is.mpg.de/">Max-Planck-Institut für Intelligente Systeme</a> i de <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>-Gruppe under de Betreuig vo <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.',
+    "about-welcome": "Willkomme uf minere Website!",
     "about-research":
       'Mini Forschigsintresse sind i KI-Sicherheit und Privatsphäri. Mis nöischte <a href="https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf" target="_blank" rel="noopener">mitverfasste Paper</a> isch vo de <a href="https://inf.ethz.ch/de/news-und-veranstaltungen/spotlights/infk-news-channel/2026/05/the-more-you-post-the-easier-you-are-to-unmask.html" target="_blank" rel="noopener">ETH Züri</a> uufghoben worde und isch i de <a href="https://www.nytimes.com/2026/03/17/opinion/ai-economy-trump-future.html" target="_blank" rel="noopener">New York Times</a>, em <a href="https://www.theguardian.com/technology/2026/mar/08/ai-hackers-social-media-accounts-study" target="_blank" rel="noopener">Guardian</a>, <a href="https://www.bloomberg.com/opinion/articles/2026-03-12/anthropic-isn-t-exaggerating-about-an-ai-panopticon" target="_blank" rel="noopener">Bloomberg</a>, und anderne vorcho.',
-    "about-heading": "Über mich",
     tagline: "Forscher i KI-Sicherheit und Privatsphäri",
+    "interests-heading": "Intresse",
+    "education-heading": "Uusbildig",
+    "timeline-heading": "Wärdegang",
+    "interest-security": "KI-Sicherheit",
+    "interest-privacy": "KI-Privatsphäri",
+    "interest-safety": "KI-Safety",
+    "interest-agents": "LLM-Agänte",
+    "edu-eth": "MSc i Informatik",
+    "edu-eth-detail": "Schwerpunkt Machine Intelligence, Minor i Data Management",
+    "edu-uw": "BSc i Informatik, BA i Mathematik",
+    "edu-epfl": "Uustuuschjahr",
+    "tl-uw": "BSc Informatik<br />BA Mathematik",
+    "tl-ds": "Data-Science-Praktikum",
+    "tl-ai": "KI-Praktikum",
+    "tl-eth": "MSc Informatik",
+    "tl-ra": "Wüsseschaftliche Assistänt",
+    "tl-ri": "Forschigspraktikum",
+    "tl-summer": "Summer",
     "pub-heading": "Publikatione",
     "projects-heading": "Näbeprojekt",
     "contact-heading": "Kontakt",
@@ -51,13 +67,29 @@ const translations = {
 
   de: {
     "about-position":
-      'Ich arbeite am <a href="https://is.mpg.de/">Max-Planck-Institut für Intelligente Systeme</a> in der <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>-Gruppe unter der Betreuung von <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.',
-    "about-education":
-      'Zuvor habe ich einen MSc in Informatik an der <a href="https://ethz.ch/en.html">ETH Zürich</a> erworben, mit Schwerpunkt Machine Intelligence und Nebenfach Data Management. Mein Bachelorstudium habe ich an der <a href="https://www.washington.edu">University of Washington</a> absolviert, mit einem BA in Mathematik und einem BSc in Informatik.',
+      'Hallo, ich bin Joshua Swanson! Ich arbeite am <a href="https://is.mpg.de/">Max-Planck-Institut für Intelligente Systeme</a> in der <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>-Gruppe unter der Betreuung von <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.',
+    "about-welcome": "Willkommen auf meiner Website!",
     "about-research":
       'Meine Forschungsinteressen liegen in KI-Sicherheit und Privatsphäre. Mein neuestes <a href="https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf" target="_blank" rel="noopener">mitverfasstes Paper</a> wurde von der <a href="https://inf.ethz.ch/de/news-und-veranstaltungen/spotlights/infk-news-channel/2026/05/the-more-you-post-the-easier-you-are-to-unmask.html" target="_blank" rel="noopener">ETH Zürich</a> hervorgehoben und erschien in der <a href="https://www.nytimes.com/2026/03/17/opinion/ai-economy-trump-future.html" target="_blank" rel="noopener">New York Times</a>, im <a href="https://www.theguardian.com/technology/2026/mar/08/ai-hackers-social-media-accounts-study" target="_blank" rel="noopener">Guardian</a>, bei <a href="https://www.bloomberg.com/opinion/articles/2026-03-12/anthropic-isn-t-exaggerating-about-an-ai-panopticon" target="_blank" rel="noopener">Bloomberg</a> und weiteren Medien.',
-    "about-heading": "Über mich",
     tagline: "Forscher für KI-Sicherheit und Privatsphäre",
+    "interests-heading": "Interessen",
+    "education-heading": "Ausbildung",
+    "timeline-heading": "Werdegang",
+    "interest-security": "KI-Sicherheit",
+    "interest-privacy": "KI-Privatsphäre",
+    "interest-safety": "KI-Safety",
+    "interest-agents": "LLM-Agenten",
+    "edu-eth": "MSc in Informatik",
+    "edu-eth-detail": "Schwerpunkt Machine Intelligence, Minor in Data Management",
+    "edu-uw": "BSc in Informatik, BA in Mathematik",
+    "edu-epfl": "Austauschjahr",
+    "tl-uw": "BSc Informatik<br />BA Mathematik",
+    "tl-ds": "Data-Science-Praktikum",
+    "tl-ai": "KI-Praktikum",
+    "tl-eth": "MSc Informatik",
+    "tl-ra": "Wissenschaftlicher Assistent",
+    "tl-ri": "Forschungspraktikum",
+    "tl-summer": "Sommer",
     "pub-heading": "Publikationen",
     "deanon-coverage": "Bekannt aus:",
     "deanon-highlighted": "Hervorgehoben von:",
@@ -310,43 +342,3 @@ document.querySelectorAll(".media-show-more").forEach((toggle) => {
     toggle.textContent = moreLinks.hidden ? `and ${count} more` : "show less";
   });
 });
-
-// ==========================================================================
-// Masthead photo parallax
-// ==========================================================================
-
-const banner = document.querySelector(".masthead-banner");
-
-// The boat is part of the photo, so both layers take the same shift and stay
-// registered at every scroll position. The drift carries it up into the photo
-// as the page scrolls.
-const bannerLayers = document.querySelectorAll(
-  ".masthead-banner-photo, .masthead-boat",
-);
-
-if (
-  banner &&
-  bannerLayers.length &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-  let queued = false;
-
-  const placePhoto = () => {
-    queued = false;
-    const travel = banner.offsetHeight * 0.15;
-    const shift = -Math.min(window.scrollY * 0.15, travel);
-    bannerLayers.forEach((layer) => {
-      layer.style.transform = `translate3d(0, ${shift}px, 0)`;
-    });
-  };
-
-  const queuePhoto = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(placePhoto);
-  };
-
-  window.addEventListener("scroll", queuePhoto, { passive: true });
-  window.addEventListener("resize", queuePhoto);
-  placePhoto();
-}

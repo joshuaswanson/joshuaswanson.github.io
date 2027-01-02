@@ -105,8 +105,7 @@
       rel="stylesheet"
     />
 
-    <!-- Resolved before first paint so the page never flashes the wrong theme
-         or the wrong masthead photo -->
+    <!-- Resolved before first paint so the page never flashes the wrong theme -->
     <script>
       (function () {
         var stored = localStorage.getItem("theme");
@@ -136,13 +135,8 @@
 
   <body>
     <header class="masthead">
-      <div class="masthead-banner">
-        <div class="masthead-banner-frame">
-          <div class="masthead-banner-photo"></div>
-        </div>
-        <div class="masthead-boat" aria-hidden="true"></div>
-        <div class="masthead-banner-inner">
-          <div class="banner-controls">
+      <div class="masthead-top">
+        <div class="banner-controls">
             <div class="lang-switch" role="group" aria-label="Language">
               <button
                 class="lang-toggle"
@@ -292,78 +286,16 @@
               </button>
             </div>
           </div>
-          <div class="masthead-title">
-            <h1 class="masthead-name">Joshua Swanson</h1>
-            <p class="masthead-tagline" data-i18n="tagline">
-              Researcher in AI security, privacy, and safety
-            </p>
-          </div>
-        </div>
       </div>
-      <div class="masthead-inner">
+      <div class="masthead-inner" id="about">
         <div class="portrait">
           <img src="assets/joshua.png" alt="Joshua Swanson" draggable="false" />
         </div>
-        <h2 class="masthead-greeting" id="about" data-i18n="about-heading">
-          About Me
-        </h2>
-        <div class="masthead-intro">
-          <p data-i18n="about-position">
-            I work at the
-            <a href="https://is.mpg.de/"
-              >Max Planck Institute for Intelligent Systems</a
-            >
-            in the
-            <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>
-            group, under the supervision of
-            <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.
+        <div class="masthead-body">
+          <h1 class="masthead-name">Joshua Swanson</h1>
+          <p class="masthead-tagline" data-i18n="tagline">
+            Researcher in AI security, privacy, and safety
           </p>
-          <p data-i18n="about-education">
-            Prior to that, I earned an MSc in Computer Science from
-            <a href="https://ethz.ch/en.html">ETH Zürich</a>, with a major in
-            Machine Intelligence and a minor in Data Management. As an
-            undergraduate, I earned a BA in Mathematics and a BSc in Computer
-            Science from the
-            <a href="https://www.washington.edu">University of Washington</a>.
-          </p>
-          <p data-i18n="about-research">
-            My research interests are in AI security, privacy and safety. My
-            most recent
-            <a
-              href="https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf"
-              target="_blank"
-              rel="noopener"
-              >co-authored paper</a
-            >
-            has been highlighted by
-            <a
-              href="https://inf.ethz.ch/news-and-events/spotlights/infk-news-channel/2026/05/the-more-you-post-the-easier-you-are-to-unmask.html"
-              target="_blank"
-              rel="noopener"
-              >ETH Zürich</a
-            >
-            and featured in
-            <a
-              href="https://www.nytimes.com/2026/03/17/opinion/ai-economy-trump-future.html"
-              target="_blank"
-              rel="noopener"
-              >The New York Times</a
-            >,
-            <a
-              href="https://www.theguardian.com/technology/2026/mar/08/ai-hackers-social-media-accounts-study"
-              target="_blank"
-              rel="noopener"
-              >The Guardian</a
-            >,
-            <a
-              href="https://www.bloomberg.com/opinion/articles/2026-03-12/anthropic-isn-t-exaggerating-about-an-ai-panopticon"
-              target="_blank"
-              rel="noopener"
-              >Bloomberg</a
-            >, and others.
-          </p>
-        </div>
-        <div class="masthead-links">
           <div class="social-links">
             <a
               href="https://github.com/joshuaswanson"
@@ -451,11 +383,89 @@
               Twitter
             </a>
           </div>
+          <div class="masthead-intro">
+            <p data-i18n="about-position">
+              Hi, I'm Joshua Swanson! I work at the
+            <a href="https://is.mpg.de/"
+              >Max Planck Institute for Intelligent Systems</a
+            >
+            in the
+            <a href="https://s-abdelnabi.github.io/group.html">COMPASS</a>
+            group, under the supervision of
+            <a href="https://s-abdelnabi.github.io/">Sahar Abdelnabi</a>.
+          </p>
+            <p data-i18n="about-research">
+            My research interests are in AI security, privacy and safety. My
+            most recent
+            <a
+              href="https://www.usenix.org/system/files/usenixsecurity26-lermen.pdf"
+              target="_blank"
+              rel="noopener"
+              >co-authored paper</a
+            >
+            has been highlighted by
+            <a
+              href="https://inf.ethz.ch/news-and-events/spotlights/infk-news-channel/2026/05/the-more-you-post-the-easier-you-are-to-unmask.html"
+              target="_blank"
+              rel="noopener"
+              >ETH Zürich</a
+            >
+            and featured in
+            <a
+              href="https://www.nytimes.com/2026/03/17/opinion/ai-economy-trump-future.html"
+              target="_blank"
+              rel="noopener"
+              >The New York Times</a
+            >,
+            <a
+              href="https://www.theguardian.com/technology/2026/mar/08/ai-hackers-social-media-accounts-study"
+              target="_blank"
+              rel="noopener"
+              >The Guardian</a
+            >,
+            <a
+              href="https://www.bloomberg.com/opinion/articles/2026-03-12/anthropic-isn-t-exaggerating-about-an-ai-panopticon"
+              target="_blank"
+              rel="noopener"
+              >Bloomberg</a
+            >, and others.
+          </p>
+            <p data-i18n="about-welcome">Welcome to my personal website!</p>
+          </div>
         </div>
       </div>
     </header>
 
     <main id="wrapper">
+      <section class="section facts">
+        <div>
+          <h2 class="section-heading" data-i18n="interests-heading">Interests</h2>
+          <ul class="fact-list">
+            <li data-i18n="interest-security">AI Security</li>
+            <li data-i18n="interest-privacy">AI Privacy</li>
+            <li data-i18n="interest-safety">AI Safety</li>
+            <li data-i18n="interest-agents">LLM Agents</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="section-heading" data-i18n="education-heading">Education</h2>
+          <ul class="fact-list">
+            <li>
+              <span data-i18n="edu-eth">MSc in Computer Science</span>
+              <span class="fact-detail" data-i18n="edu-eth-detail">Major in Machine Intelligence, minor in Data Management</span>
+              <span class="fact-place">ETH Zürich · 2023–2026</span>
+            </li>
+            <li>
+              <span data-i18n="edu-uw">BSc in Computer Science, BA in Mathematics</span>
+              <span class="fact-place">University of Washington · 2023</span>
+            </li>
+            <li>
+              <span data-i18n="edu-epfl">Exchange year</span>
+              <span class="fact-place">EPFL · 2022–2023</span>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section class="section publications" id="publications">
         <h2 class="section-heading" data-i18n="pub-heading">Publications</h2>
         <article class="publication">
@@ -788,6 +798,75 @@
         </article>
       </section>
 
+      <section class="section career" id="career">
+        <h2 class="section-heading" data-i18n="timeline-heading">Career Timeline</h2>
+        <ol class="timeline">
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo" src="assets/logos/uw.svg" alt="" /></div>
+              <h3 class="timeline-name">University of Washington</h3>
+              <p class="timeline-role" data-i18n="tl-uw">BSc Computer Science<br />BA Mathematics</p>
+              <p class="timeline-date">2023</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo timeline-emblem" src="assets/logos/shelf-engine.svg" alt="" /></div>
+              <h3 class="timeline-name">Shelf Engine</h3>
+              <p class="timeline-role" data-i18n="tl-ds">Data Science Internship</p>
+              <p class="timeline-date">2021–2022</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo" src="assets/logos/epfl.svg" alt="" /></div>
+              <h3 class="timeline-name">EPFL</h3>
+              <p class="timeline-role" data-i18n="edu-epfl">Exchange year</p>
+              <p class="timeline-date">2022–2023</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo timeline-emblem" src="assets/logos/mystery.svg" alt="" /></div>
+              <h3 class="timeline-name">Mystery</h3>
+              <p class="timeline-role" data-i18n="tl-ds">Data Science Internship</p>
+              <p class="timeline-date"><span data-i18n="tl-summer">Summer</span> 2022</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo" src="assets/logos/creaition.svg" alt="" /></div>
+              <h3 class="timeline-name">Cre[ai]tion</h3>
+              <p class="timeline-role" data-i18n="tl-ai">AI Internship</p>
+              <p class="timeline-date"><span data-i18n="tl-summer">Summer</span> 2023</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo" src="assets/logos/eth.svg" alt="" /></div>
+              <h3 class="timeline-name">ETH Zürich</h3>
+              <p class="timeline-role" data-i18n="tl-eth">MSc Computer Science</p>
+              <p class="timeline-date">2023–2026</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo timeline-emblem" src="assets/logos/spylab.svg" alt="" /></div>
+              <h3 class="timeline-name">SPY Lab</h3>
+              <p class="timeline-role" data-i18n="tl-ra">Research Assistant</p>
+              <p class="timeline-date"><span data-i18n="tl-summer">Summer</span> 2026</p>
+            </div>
+          </li>
+          <li class="timeline-entry">
+            <div class="timeline-card">
+              <div class="timeline-mark"><img class="timeline-logo timeline-emblem" src="assets/logos/mpg.svg" alt="" /></div>
+              <h3 class="timeline-name">MPI for Intelligent Systems</h3>
+              <p class="timeline-role" data-i18n="tl-ri">Research Internship</p>
+              <p class="timeline-date">2026–2027</p>
+            </div>
+          </li>
+        </ol>
+      </section>
       <section class="section projects" id="projects">
         <h2 class="section-heading" data-i18n="projects-heading">
           Side Projects
