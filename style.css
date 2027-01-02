@@ -406,7 +406,7 @@ h3 {
 .timeline-mark {
   display: flex;
   align-items: center;
-  height: 2.4rem;
+  height: 3rem;
   margin-bottom: 0.8rem;
 }
 
@@ -421,6 +421,35 @@ h3 {
 
 .timeline-emblem {
   height: 2.4rem;
+}
+
+.timeline-logo[src$="uw.svg"] {
+  height: 1.9rem;
+}
+
+.timeline-logo[src$="epfl.svg"] {
+  height: 1.35rem;
+}
+
+.timeline-logo[src$="eth.svg"] {
+  height: 1.1rem;
+}
+
+.timeline-logo[src$="creaition.svg"] {
+  height: 1.35rem;
+}
+
+.timeline-logo[src$="spylab.svg"] {
+  height: 2.7rem;
+}
+
+.timeline-logo[src$="shelf-engine.svg"],
+.timeline-logo[src$="mpg.svg"] {
+  height: 3rem;
+}
+
+.timeline-logo[src$="mystery.svg"] {
+  height: 2.8rem;
 }
 
 html[data-theme="dark"] .timeline-logo {
