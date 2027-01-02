@@ -32,6 +32,7 @@ Paper: https://arxiv.org/abs/2510.21842
 - LinkedIn: https://www.linkedin.com/in/joshuaswanson1/
 
 ## Side Projects
+- 3D Models: a catalogue of my 3D models that you can spin around and explore. https://joshuaswanson.github.io/3d-models/
 - Battleship Bonanza: cute boats, big guns, two attachments, race to the finish. https://joshuaswanson.github.io/battleship-bonanza/
 - Boat Simulator: take the helm of your favorite yacht. https://joshuaswanson.github.io/boat-simulator/
 - Cursed Chess: what if the first rogue AI was a chess bot? https://joshuaswanson.github.io/cursed-chess/

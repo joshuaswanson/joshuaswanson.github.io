@@ -715,6 +715,22 @@ html[data-theme="dark"] .timeline-logo {
   height: auto;
 }
 
+.wm-models {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.wm-models img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.8rem;
+}
+
+.wm-models svg {
+  height: 1.75rem;
+}
+
 /* The simulator sets its name in white over the sea. On a page it takes the
    sea's own colour, and on a dark page it goes back to white. */
 .wm-sail {

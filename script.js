@@ -42,6 +42,8 @@ const translations = {
     "deanon-coverage": "Bekannt us:",
     "deanon-highlighted": "Vorgstellt vo:",
     "deanon-discussed": "Diskutiert uf:",
+    "project-3dmodels-desc":
+      "Mini 3D-Modäll, alli an eim Ort. Dreh si emal ume!",
     "project-battleship-desc":
       "Härzigi Boot. Grossi Kanone. Wähl zwee Uufsätz und rase is Ziil!",
     "project-cursedchess-desc": "So häsch du no nie Schach gspiilt.",
@@ -101,6 +103,8 @@ const translations = {
     "deanon-highlighted": "Hervorgehoben von:",
     "deanon-discussed": "Diskutiert auf:",
     "projects-heading": "Nebenprojekte",
+    "project-3dmodels-desc":
+      "Meine 3D-Modelle, alle an einem Ort. Dreh sie mal herum!",
     "project-battleship-desc":
       "Süsse Boote. Grosse Kanonen. Wähl zwei Aufsätze und rase ins Ziel!",
     "project-cursedchess-desc": "So hast du Schach noch nie gespielt.",
