@@ -716,19 +716,9 @@ html[data-theme="dark"] .timeline-logo {
 }
 
 .wm-models {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.wm-models img {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 0.8rem;
-}
-
-.wm-models svg {
-  height: 1.75rem;
+  display: block;
+  width: 12.5rem;
+  max-width: 100%;
 }
 
 /* The simulator sets its name in white over the sea. On a page it takes the
